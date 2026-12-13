@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gieo Quẻ Bói Tâm & Chia Sẻ Hành Trình 2027 · Miền Tỉnh Thức</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: {
+              950: '#090E1A',
+              900: '#0F172A',
+              850: '#152036',
+              800: '#1E293B',
+            },
+            paper: {
+              50: '#FDFBF7',
+              100: '#FAF6F0',
+              200: '#F3ECE0',
+              300: '#E6DCCB',
+            },
+            gold: {
+              300: '#F3E5AB',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B45309',
+              700: '#92400E',
+            },
+            jade: {
+              800: '#1E3A3A',
+              900: '#142828',
+            },
+            cinnabar: {
+              700: '#9B2226',
+              800: '#7F1D1D',
+              900: '#5C1414',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card-glow': '0 20px 50px -12px rgba(212, 175, 55, 0.22)',
+            'paper-sheet': '0 18px 40px -15px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Nền đêm sao tĩnh tại kết hợp họa tiết giấy dó nhẹ */
+    body {
+      background-color: #0F172A;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(30, 58, 58, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(155, 34, 38, 0.12) 0%, transparent 50%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Họa tiết hạt sao li ti */
+    .starfield {
+      background-image: 
+        radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.35), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 90px 140px, rgba(212,175,55,0.45), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 80px, rgba(255,255,255,0.25), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 250px 210px, rgba(243,229,171,0.35), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 320px 40px, rgba(255,255,255,0.3), rgba(0,0,0,0));
+      background-size: 360px 260px;
+    }
+
+    /* Kết cấu giấy dó ấm áp */
+    .do-paper {
+      background-color: #FAF6F0;
+      background-image: 
+        radial-gradient(rgba(180, 83, 9, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(243,236,224,0.45) 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+
+    /* Hiệu ứng lật thẻ bài 3D */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* Hiệu ứng lơ lửng an yên cho lá bài */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng vòng thở chánh niệm */
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+    .animate-breathe {
+      animation: breatheRing 6s ease-in-out infinite;
+    }
+
+    /* Tùy chỉnh thanh cuộn thanh thoát */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen starfield flex flex-col">
+
+  <!-- Toast Thông báo nhẹ nhàng -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none max-w-sm">
+    <div class="bg-paper-100 text-slate-900 border border-gold-500/50 rounded-2xl px-5 py-3.5 shadow-2xl flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-jade-800 text-gold-300 flex items-center justify-center shrink-0">
+        <!-- Biểu tượng búp sen -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C9.5 6 8 9.5 8 13c0 2.5 1.8 4.5 4 5 2.2-.5 4-2.5 4-5 0-3.5-1.5-7-4-11zm-6.5 7.5C4 11.5 3.5 14 4.5 16c1 2 3.2 3 5.5 2.5-1.5-1.8-2.5-4.5-4.5-9zm13 0c-2 4.5-3 7.2-4.5 9 2.3.5 4.5-.5 5.5-2.5 1-2 .5-4.5-1-6.5z"/>
+        </svg>
+      </div>
+      <p id="toast-message" class="text-sm font-medium leading-snug text-slate-800"></p>
+    </div>
+  </div>
+
+  <!-- Modal Phóng to Lá Bài Bói Tâm -->
+  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-night-950/85 backdrop-blur-sm p-4" onclick="closeCardModal(event)">
+    <div class="relative max-w-sm w-full transform transition-all" onclick="event.stopPropagation()">
+      <button onclick="closeCardModal()" aria-label="Đóng" class="absolute -top-11 right-0 text-slate-300 hover:text-gold-400 flex items-center gap-1.5 text-sm py-1.5 px-3 rounded-full bg-night-800/80 border border-slate-700">
+        <span>Đóng lại</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-card-container"></div>
+    </div>
+  </div>
+
+  <!-- HEADER & ĐIỀU HƯỚNG -->
+  <header class="sticky top-0 z-40 bg-night-900/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Thương hiệu & Sự kiện -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Vòng tròn đồng tâm Hệ sinh thái -->
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-jade-800 to-night-950 border border-gold-500/50 flex items-center justify-center shadow-inner shrink-0 relative">
+            <div class="w-6 h-6 rounded-full border border-gold-400/40 flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-gold-400"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-gold-400 font-semibold">Hệ sinh thái Miền Tỉnh Thức</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] rounded-full bg-cinnabar-800/70 text-gold-300 border border-gold-500/30">Tháng 01 · 2027</span>
+            </div>
+            <h1 class="font-display text-base sm:text-lg font-semibold text-paper-100 tracking-wide">
+              Gieo Quẻ Bói Tâm &amp; Chia Sẻ Hành Trình
+            </h1>
+          </div>
+        </div>
+
+        <!-- User badge trên mobile -->
+        <button onclick="openProfileQuickEdit()" class="md:hidden flex items-center gap-2 bg-night-800/90 border border-slate-700/80 rounded-full px-3 py-1.5 text-xs text-paper-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="mobile-user-name" class="font-medium truncate max-w-[90px]">An Nhiên</span>
+        </button>
+      </div>
+
+      <!-- Thanh chuyển đổi 2 không gian & Thông tin Huynh Đệ -->
+      <div class="flex items-center justify-between md:justify-end gap-3">
+        <nav class="grid grid-cols-2 sm:flex bg-night-950/90 p-1 rounded-2xl border border-slate-800 w-full md:w-auto" role="tablist">
+          <button id="tab-btn-draw" onclick="switchTab('draw')" role="tab" aria-selected="true"
+            class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-gradient-to-r from-jade-800 to-jade-900 text-gold-300 border border-gold-500/40 shadow-sm">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+            <span>Gieo Quẻ Bói Tâm</span>
+          </button>
+          <button id="tab-btn-garden" onclick="switchTab('garden')" role="tab" aria-selected="false"
+            class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-paper-100">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span>Vườn Chia Sẻ</span>
+            <span id="garden-count-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-gold-500/20 text-gold-300 font-semibold">5</span>
+          </button>
+        </nav>
+
+        <!-- Thông tin Huynh đệ đăng nhập (Desktop) -->
+        <div class="hidden md:flex items-center gap-2.5 bg-night-800/80 border border-slate-700/80 rounded-2xl px-3.5 py-1.5">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 text-night-950 font-serif font-bold text-sm flex items-center justify-center">
+            A
+          </div>
+          <div class="text-left leading-tight">
+            <p id="desktop-user-name" class="text-xs font-semibold text-paper-100">HĐ An Nhiên</p>
+            <p id="desktop-user-course" class="text-[11px] text-gold-400/90">Khóa K05 · Vòng 1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- KHÔNG GIAN 1: GIEO QUẺ BÓI TÂM & TỜ GIẤY CHIA SẺ                      -->
+    <!-- ===================================================================== -->
+    <section id="view-draw" class="space-y-8">
+      
+      <!-- Lời dẫn thiền vị đầu trang -->
+      <div class="text-center max-w-2xl mx-auto space-y-2.5">
+        <p class="text-xs uppercase tracking-[0.22em] text-gold-400/90 font-medium">Từ Độc Hành Tới Đồng Hành · Xuân 2027</p>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-paper-100 leading-snug">
+          Lắng Lòng Gieo Một Quẻ Tâm
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed">
+          Mời huynh đệ dừng lại đôi chút, hít vào ba hơi thở thật sâu và nhẹ nhàng. Khi tâm đã lắng yên, hãy chạm vào bộ bài <span class="text-gold-300 font-medium">Bói Tâm</span> để đón nhận thông điệp đầu năm 2027.
+        </p>
+      </div>
+
+      <!-- Khu vực tương tác chính: Bốc Bài (Trái) & Tờ Giấy Chia Sẻ (Phải) -->
+      <div id="draw-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- CỘT TRÁI: TRẢI NGHIỆM BỐC BÀI & LÁ BÀI ĐƯỢC LẬT -->
+        <div id="card-stage-col" class="lg:col-span-12 transition-all duration-500 flex flex-col items-center">
+          
+          <!-- TRẠNG THÁI 1: CHƯA BỐC BÀI (XÒE BỘ BÀI ÚP) -->
+          <div id="deck-initial-state" class="w-full max-w-xl flex flex-col items-center py-4 sm:py-6">
+            
+            <!-- Vòng tròn thở chánh niệm -->
+            <div class="relative flex items-center justify-center mb-6">
+              <div class="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-gold-500/20 animate-breathe pointer-events-none"></div>
+              <div class="absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gold-500/5 blur-2xl pointer-events-none"></div>
+
+              <!-- Xòe 5 lá bài mặt úp (đỏ son thư pháp vàng) để người dùng chọn trực tiếp -->
+              <div class="relative h-72 sm:h-80 w-full flex items-center justify-center select-none">
+                <!-- Lá 1 -->
+                <button onclick="drawCard(0)" aria-label="Chọn lá bài số 1"
+                  class="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
+                  style="transform: translateX(-76px) rotate(-14deg); z-index: 1;">
+                  <div class="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
+                      <span class="font-display italic text-gold-300/90 text-xl tracking-wider">Bói Tâm</span>
+                      <div class="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-300"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+
+                <!-- Lá 2 -->
+                <button onclick="drawCard(1)" aria-label="Chọn lá bài số 2"
+                  class="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
+                  style="transform: translateX(-38px) rotate(-7deg); z-index: 2;">
+                  <div class="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
+                      <span class="font-display italic text-gold-300/90 text-xl tracking-wider">Bói Tâm</span>
+                      <div class="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-300"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+
+                <!-- Lá 3 (Chính giữa nổi bật) -->
+                <button onclick="drawCard(2)" aria-label="Chọn lá bài chính giữa"
+                  class="card-back-fan group absolute w-42 sm:w-48 h-64 sm:h-72 rounded-2xl shadow-card-glow transition-all duration-300 hover:-translate-y-6 hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400 animate-float"
+                  style="transform: translateX(0px) rotate(0deg); z-index: 5;">
+                  <div class="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-400/80 p-3 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Hoa văn mây góc -->
+                    <div class="w-full h-full border border-gold-400/50 rounded-xl flex flex-col items-center justify-center relative px-3">
+                      <span class="font-display italic font-bold text-gold-300 text-2xl sm:text-3xl tracking-wide drop-shadow">Bói Tâm</span>
+                      <!-- Biểu tượng ngọn đèn / búp sen ở trung tâm giống lá bài thật -->
+                      <div class="mt-4 w-11 h-11 rounded-full bg-cinnabar-950/60 border border-gold-400/60 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-gold-300" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 3c-1.8 3.2-3 5.8-3 8.2 0 1.8 1.3 3.3 3 3.8 1.7-.5 3-2 3-3.8 0-2.4-1.2-5-3-8.2zm-5 6.5c-1.1 1.5-1.5 3.4-.8 5 .7 1.5 2.4 2.3 4.1 1.9-1.1-1.3-1.9-3.4-3.3-6.9zm10 0c-1.4 3.5-2.2 5.6-3.3 6.9 1.7.4 3.4-.4 4.1-1.9.7-1.6.3-3.5-.8-5zM6 19.5h12a1 1 0 010 2H6a1 1 0 010-2z"/>
+                        </svg>
+                      </div>
+                      <span class="mt-3 text-[11px] text-gold-200/80 group-hover:text-gold-200">Chạm để mở quẻ</span>
+                    </div>
+                  </div>
+                </button>
+
+                <!-- Lá 4 -->
+                <button onclick="drawCard(3)" aria-label="Chọn lá bài số 4"
+                  class="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
+                  style="transform: translateX(38px) rotate(7deg); z-index: 2;">
+                  <div class="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
+                      <span class="font-display italic text-gold-300/90 text-xl tracking-wider">Bói Tâm</span>
+                      <div class="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-300"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+
+                <!-- Lá 5 -->
+                <button onclick="drawCard(4)" aria-label="Chọn lá bài số 5"
+                  class="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
+                  style="transform: translateX(76px) rotate(14deg); z-index: 1;">
+                  <div class="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
+                      <span class="font-display italic text-gold-300/90 text-xl tracking-wider">Bói Tâm</span>
+                      <div class="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-300"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Nút Gieo Quẻ Ngẫu Nhiên -->
+            <div class="flex flex-col items-center gap-3 mt-2">
+              <button onclick="drawCard()"
+                class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-night-950 font-semibold text-sm sm:text-base shadow-lg shadow-gold-500/25 hover:shadow-gold-400/40 hover:scale-[1.02] active:scale-[0.99] transition-all cursor-pointer">
+                <svg class="w-5 h-5 text-night-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+                <span>Chạm để gieo quẻ Bói Tâm 2027</span>
+              </button>
+              <span class="text-xs text-slate-400">Hoặc chạm trực tiếp vào một lá bài bất kỳ phía trên</span>
+            </div>
+          </div>
+
+          <!-- TRẠNG THÁI 2: LÁ BÀI ĐÃ ĐƯỢC LẬT MỞ (3D FLIP) -->
+          <div id="card-revealed-state" class="hidden w-full flex-col items-center">
+            <div class="w-full max-w-[340px] sm:max-w-[360px] perspective-1000">
+              <div id="flip-card-inner" class="relative w-full h-[500px] sm:h-[530px] preserve-3d">
+                
+                <!-- Mặt sau (hiển thị trong khoảnh khắc trước khi lật) -->
+                <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-400/80 p-4 shadow-2xl">
+                  <div class="w-full h-full border border-gold-400/50 rounded-2xl flex flex-col items-center justify-center">
+                    <span class="font-display italic font-bold text-gold-300 text-3xl">Bói Tâm</span>
+                  </div>
+                </div>
+
+                <!-- Mặt trước lá bài Bói Tâm -->
+                <div id="revealed-card-front" class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl overflow-hidden shadow-card-glow border border-gold-500/40 bg-paper-100 flex flex-col">
+                  <!-- Nội dung lá bài sẽ được render bằng JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Lời gợi mở chiêm nghiệm ngắn & Nút bốc lại -->
+            <div class="w-full max-w-[360px] mt-4 bg-night-800/75 border border-gold-500/25 rounded-2xl p-4 text-center space-y-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">Gợi mở chiêm nghiệm</span>
+                <p id="card-reflection-prompt" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed italic">
+                  "..."
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-700/70 flex items-center justify-center gap-3">
+                <button onclick="redrawCard()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-gold-300 bg-night-900/90 hover:bg-night-900 border border-slate-700 transition-colors cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                  <span>Gieo lại quẻ khác</span>
+                </button>
+                <a href="#reflection-paper"
+                  class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-night-950 bg-gold-400 hover:bg-gold-300 transition-colors">
+                  <span>Viết Tờ Giấy Tâm Tình</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CỘT PHẢI: TỜ GIẤY CHIA SẺ (HIỆN RA SAU KHI BỐC BÀI) -->
+        <div id="reflection-paper-col" class="hidden lg:col-span-7 opacity-0 transform translate-y-4 transition-all duration-700">
+          <div id="reflection-paper" class="do-paper text-slate-800 rounded-3xl shadow-paper-sheet p-5 sm:p-8 relative overflow-hidden">
+            
+            <!-- Đường viền chỉ vàng trang nhã trên tờ giấy dó -->
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-cinnabar-700 via-gold-500 to-jade-800"></div>
+
+            <!-- Tiêu đề Tờ Giấy -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-5 border-b border-paper-300">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cinnabar-700/10 text-cinnabar-800 border border-cinnabar-700/20">
+                    Tờ Giấy Tâm Tình · Xuân 2027
+                  </span>
+                  <span id="selected-card-badge" class="text-xs font-serif italic text-gold-700 font-semibold">
+                    Quẻ #01
+                  </span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">
+                  Gói Ghém Năm Cũ &amp; Gieo Mầm 2027
+                </h3>
+              </div>
+              <div class="text-left sm:text-right text-xs text-slate-500">
+                <p>Tháng 01 năm 2027</p>
+                <p class="font-serif italic text-slate-600">Miền Tỉnh Thức</p>
+              </div>
+            </div>
+
+            <!-- Biểu mẫu chia sẻ -->
+            <form id="reflection-form" onsubmit="submitReflection(event)" class="mt-6 space-y-5">
+              
+              <!-- Thông tin Huynh Đệ -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-paper-200/60 p-4 rounded-2xl border border-paper-300/80">
+                <div>
+                  <label for="input-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Pháp danh / Họ tên huynh đệ
+                  </label>
+                  <input id="input-name" type="text" required value="HĐ An Nhiên"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-paper-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                    placeholder="Nhập pháp danh hoặc tên của bạn..." />
+                </div>
+                <div>
+                  <label for="input-course" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Khóa đào luyện / Nhóm
+                  </label>
+                  <input id="input-course" type="text" required value="Khóa K05 · MTT Sài Gòn"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-paper-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                    placeholder="Ví dụ: Khóa K04, Tình nguyện viên..." />
+                </div>
+              </div>
+
+              <!-- Trường 1: Cảm nhận khi nhận quẻ Bói Tâm -->
+              <div>
+                <label for="input-card-feeling" class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-1.5">
+                  <span class="w-5 h-5 rounded-full bg-cinnabar-700 text-paper-50 text-xs flex items-center justify-center font-serif">1</span>
+                  <span>Cảm nhận khi nhận được quẻ Bói Tâm</span>
+                </label>
+                <p class="text-xs text-slate-500 mb-2 italic">Thông điệp từ bốn câu thơ trên lá bài chạm đến điều gì trong lòng bạn lúc này?</p>
+                <textarea id="input-card-feeling" rows="3" required
+                  class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-paper-300 text-slate-800 text-sm leading-relaxed focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                  placeholder="Khi đọc câu thơ trên lá bài, mình chợt nhận ra..."></textarea>
+              </div>
+
+              <!-- Trường 2: Nhìn lại cuối năm 2026 -->
+              <div>
+                <label for="input-year-review" class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-1.5">
+                  <span class="w-5 h-5 rounded-full bg-gold-600 text-paper-50 text-xs flex items-center justify-center font-serif">2</span>
+                  <span>Nhìn lại hành trình cuối năm 2026</span>
+                </label>
+                <p class="text-xs text-slate-500 mb-2 italic">Một hạt giống biết ơn, một thử thách đã đi qua hoặc bài học sâu sắc nhất bạn gói ghém từ năm 2026...</p>
+                <textarea id="input-year-review" rows="3" required
+                  class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-paper-300 text-slate-800 text-sm leading-relaxed focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                  placeholder="Năm 2026 khép lại với nhiều chuyển biến, điều mình biết ơn nhất là..."></textarea>
+              </div>
+
+              <!-- Trường 3: Dự định thực tập cho năm 2027 -->
+              <div>
+                <label for="input-intentions-2027" class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-1.5">
+                  <span class="w-5 h-5 rounded-full bg-jade-800 text-paper-50 text-xs flex items-center justify-center font-serif">3</span>
+                  <span>Dự định thực tập cho năm 2027</span>
+                </label>
+                <p class="text-xs text-slate-500 mb-2 italic">Hạt giống chánh niệm, định hướng công việc hay phụng sự cộng đồng nào bạn muốn nuôi dưỡng trong năm 2027?</p>
+                <textarea id="input-intentions-2027" rows="3" required
+                  class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-paper-300 text-slate-800 text-sm leading-relaxed focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                  placeholder="Trong năm 2027, mình nguyện thực tập... và mong được đồng hành cùng huynh đệ trong..."></textarea>
+              </div>
+
+              <!-- Chọn Trục Thực Tập 2027 -->
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                  Trục thực tập chính trong năm 2027 của bạn
+                </span>
+                <div class="flex flex-wrap gap-2" id="pillar-selector">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="pillar" value="Thiền tập" class="peer sr-only" checked />
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-paper-300 text-slate-700 peer-checked:bg-jade-800 peer-checked:text-gold-300 peer-checked:border-jade-800 transition-all">
+                      <span>🌿 Thiền tập &amp; Chánh niệm</span>
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="pillar" value="Chữa lành" class="peer sr-only" />
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-paper-300 text-slate-700 peer-checked:bg-jade-800 peer-checked:text-gold-300 peer-checked:border-jade-800 transition-all">
+                      <span>💧 Chữa lành &amp; Quay về</span>
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="pillar" value="Sự nghiệp tỉnh thức" class="peer sr-only" />
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-paper-300 text-slate-700 peer-checked:bg-jade-800 peer-checked:text-gold-300 peer-checked:border-jade-800 transition-all">
+                      <span>🧭 Kỹ năng &amp; Sự nghiệp tỉnh thức</span>
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="pillar" value="Phụng sự" class="peer sr-only" />
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-paper-300 text-slate-700 peer-checked:bg-jade-800 peer-checked:text-gold-300 peer-checked:border-jade-800 transition-all">
+                      <span>🤝 Phụng sự cộng đồng</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Nút Gửi Chia Sẻ -->
+              <div class="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-paper-300">
+                <p class="text-xs text-slate-500">
+                  Chia sẻ sẽ được đăng lên <strong class="text-slate-700">Vườn Chia Sẻ Huynh Đệ</strong> (không thuật toán xếp hạng, giữ nhịp chậm bình an).
+                </p>
+                <button type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-cinnabar-700 to-cinnabar-800 hover:from-cinnabar-800 hover:to-cinnabar-900 text-paper-50 font-semibold text-sm shadow-lg shadow-cinnabar-900/25 transition-all cursor-pointer shrink-0">
+                  <span>Gửi lên Vườn Chia Sẻ</span>
+                  <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- KHÔNG GIAN 2: VƯỜN CHIA SẺ HUYNH ĐỆ (COMMUNITY WALL & COMMENTS)         -->
+    <!-- ===================================================================== -->
+    <section id="view-garden" class="hidden space-y-6">
+      
+      <!-- Banner giới thiệu Vườn Chia Sẻ -->
+      <div class="bg-night-800/70 border border-gold-500/25 rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs text-gold-400 font-medium uppercase tracking-widest">
+            <span>Không gian lắng nghe sâu · Vòng 1</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-paper-100">
+            Vườn Chia Sẻ Hành Trình 2027
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Nơi các huynh đệ cùng đọc quẻ Bói Tâm đầu năm của nhau, gửi một niệm đồng cảm bình an và để lại đôi lời nâng đỡ chân thành cho chặng đường 2027 phía trước.
+          </p>
+        </div>
+        <button onclick="switchTab('draw')"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-night-950 font-semibold text-sm shadow-md transition-all shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Gieo quẻ &amp; Viết chia sẻ của bạn</span>
+        </button>
+      </div>
+
+      <!-- Thanh Lọc theo Trục Thực Tập & Tìm kiếm -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-night-900/80 p-3.5 rounded-2xl border border-slate-800">
+        <!-- Bộ lọc trục thực tập -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar" id="filter-tabs">
+          <button onclick="setFilter('Tất cả')" data-filter="Tất cả"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40 whitespace-nowrap transition-all cursor-pointer">
+            Tất cả chia sẻ
+          </button>
+          <button onclick="setFilter('Thiền tập')" data-filter="Thiền tập"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent whitespace-nowrap transition-all cursor-pointer">
+            🌿 Thiền tập
+          </button>
+          <button onclick="setFilter('Chữa lành')" data-filter="Chữa lành"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent whitespace-nowrap transition-all cursor-pointer">
+            💧 Chữa lành
+          </button>
+          <button onclick="setFilter('Sự nghiệp tỉnh thức')" data-filter="Sự nghiệp tỉnh thức"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent whitespace-nowrap transition-all cursor-pointer">
+            🧭 Sự nghiệp tỉnh thức
+          </button>
+          <button onclick="setFilter('Phụng sự')" data-filter="Phụng sự"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent whitespace-nowrap transition-all cursor-pointer">
+            🤝 Phụng sự
+          </button>
+        </div>
+
+        <!-- Ô tìm kiếm -->
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="search-input" type="text" oninput="renderPosts()"
+            placeholder="Tìm theo tên huynh đệ, câu thơ, từ khóa..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-night-950 border border-slate-700/80 text-xs sm:text-sm text-paper-100 placeholder-slate-500 focus:outline-none focus:border-gold-500/60" />
+        </div>
+      </div>
+
+      <!-- Danh sách các bài chia sẻ (Dòng chảy theo thời gian, không thuật toán) -->
+      <div id="posts-feed" class="space-y-6">
+        <!-- Các thẻ bài chia sẻ sẽ được render bởi JS -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER NHẸ NHÀNG -->
+  <footer class="border-t border-slate-800/80 bg-night-950/80 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p class="font-serif italic text-sm text-gold-300/85">
+        "Hiểu mình → Định vị mình → Kết nối đúng người → Phát triển năng lực → Phụng sự xã hội"
+      </p>
+      <p>Hệ sinh thái Đồng hành Miền Tỉnh Thức · MVP Tháng 1/2027</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC & DỮ LIỆU BÀI BÓI TÂM                               -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. BỘ DỮ LIỆU 15 LÁ BÀI "BÓI TÂM" TỪ HÌNH ẢNH THỰC TẾ
+    const BOI_TAM_CARDS = [
+      {
+        id: 1,
+        code: "Quẻ #01 · Trí Tuệ & Vị Tha",
+        lines: [
+          "Lấy trí tuệ ngời đèn",
+          "Thắp lên vùng ánh sáng",
+          "Mượn con mắt vị tha",
+          "Nhìn đâu cũng tỏa rạng"
+        ],
+        prompt: "Khi soi chiếu một vấn đề bằng sự hiểu biết và lòng bao dung, góc khuất nào trong bạn hoặc người thương sẽ được sưởi ấm?",
+        themeBg: "from-[#F5EDE1] via-[#EBDCCB] to-[#DFC8AE]",
+        accentColor: "#9B2226",
+        illustration: "torii"
+      },
+      {
+        id: 2,
+        code: "Quẻ #02 · Thế Đứng Vững Chãi",
+        lines: [
+          "Như muôn đời sông chảy",
+          "Mặc tuyết phủ sương giăng",
+          "Ta đã tìm thế đứng",
+          "Hay vẫn còn lăng xăng?"
+        ],
+        prompt: "Giữa những biến động của đời sống mưu sinh, đâu là điểm tựa bình yên bên trong giúp bạn đứng vững mà không bị cuốn trôi?",
+        themeBg: "from-[#E6E9EF] via-[#D4DCE6] to-[#BCC8D6]",
+        accentColor: "#1E3A3A",
+        illustration: "snow-walkers"
+      },
+      {
+        id: 3,
+        code: "Quẻ #03 · Yêu Sự Thật",
+        lines: [
+          "Tạm biệt tôi hôm qua",
+          "Chưa biết yêu sự thật",
+          "Sáng nay nhìn đóa hoa",
+          "Cảm được lòng trời đất"
+        ],
+        prompt: "Có điều gì của ngày hôm qua bạn sẵn sàng buông xuống để đón nhận trọn vẹn sự thật mầu nhiệm đang có mặt hôm nay?",
+        themeBg: "from-[#FBF3E4] via-[#F4E3C3] to-[#E8CFA1]",
+        accentColor: "#B45309",
+        illustration: "flower-girl"
+      },
+      {
+        id: 4,
+        code: "Quẻ #04 · Trở Lại Chân Thật",
+        lines: [
+          "Bất thường nằm ở đâu",
+          "Trong cái tôi giả lập?",
+          "Xin đi lại từ đầu",
+          "Mới bén duyên chân thật"
+        ],
+        prompt: "Nếu được bắt đầu lại một điều gì đó một cách mộc mạc, không gồng mình chứng tỏ, bạn sẽ chọn làm gì đầu tiên?",
+        themeBg: "from-[#DDD8EB] via-[#C3BBD9] to-[#9E94BD]",
+        accentColor: "#3B2F63",
+        illustration: "cosmos"
+      },
+      {
+        id: 5,
+        code: "Quẻ #05 · Giọt Nắng Niềm Tin",
+        lines: [
+          "Chưa tìm thấy chính mình",
+          "Càng đi càng lạc lối",
+          "Hãy thắp lại niềm tin",
+          "Trong từng giọt nắng mới"
+        ],
+        prompt: "Thay vì tìm kiếm câu trả lời ở thật xa, một 'giọt nắng mới' nhỏ bé nào ngay trong hiện tại đang nuôi dưỡng niềm tin của bạn?",
+        themeBg: "from-[#FAF0E4] via-[#F2DEC6] to-[#E5C5A3]",
+        accentColor: "#B45309",
+        illustration: "sunbeams"
+      },
+      {
+        id: 6,
+        code: "Quẻ #06 · Hạnh Phúc Ở Đây Rồi",
+        lines: [
+          "Mỉm cười nhìn đóa hoa",
+          "Lòng nghi ngờ tan vỡ",
+          "Hạnh phúc ở đây rồi",
+          "Đại khờ tìm muôn thuở"
+        ],
+        prompt: "Những điều kiện bình an nào đã có sẵn quanh bạn ngay giây phút này mà bấy lâu bạn vô tình đi tìm ở nơi khác?",
+        themeBg: "from-[#DCE8F2] via-[#BDD3E6] to-[#98B8D4]",
+        accentColor: "#1E3A5F",
+        illustration: "blue-flower"
+      },
+      {
+        id: 7,
+        code: "Quẻ #07 · Đột Phá Khuôn Mẫu",
+        lines: [
+          "Tìm đâu ra chính mình",
+          "Trong điều đầy khuôn mẫu",
+          "Thử chút trò đột phá",
+          "Cũng nhân duyên hoa đậu"
+        ],
+        prompt: "Có thói quen hay vùng an toàn cũ kỹ nào đang giữ chân bạn? Một bước thử nghiệm nhỏ nào sẽ mở ra nhân duyên mới?",
+        themeBg: "from-[#EAE3E3] via-[#D8CECE] to-[#C2B4B4]",
+        accentColor: "#5C2B29",
+        illustration: "road-ride"
+      },
+      {
+        id: 8,
+        code: "Quẻ #08 · Ngồi Yên Lặng Lẽ",
+        lines: [
+          "Chim cuối ngày về tổ",
+          "Bình minh sẽ hoàng hôn",
+          "Người ngồi yên lặng lẽ",
+          "Gần gũi đất trời hơn"
+        ],
+        prompt: "Trong lịch trình bận rộn năm 2027, bạn sẽ dành khoảng lặng nào mỗi ngày để thực sự 'về tổ' và ngồi yên với chính mình?",
+        themeBg: "from-[#F3EAE0] via-[#E5D5C3] to-[#D2B99E]",
+        accentColor: "#6B4423",
+        illustration: "sunset-rest"
+      },
+      {
+        id: 9,
+        code: "Quẻ #09 · Khu Vườn Hạt Mầm Xưa",
+        lines: [
+          "Lộ trình khu vườn cũ",
+          "Ươm lại hạt mầm xưa",
+          "Thấy lòng đầy quá đỗi",
+          "Chọn sống sao cho vừa"
+        ],
+        prompt: "Giữa rất nhiều ước muốn và dự định, thế nào là 'sống vừa đủ' để lòng bạn luôn thảnh thơi và tròn đầy?",
+        themeBg: "from-[#EFECE6] via-[#DFD9CE] to-[#C9C0B1]",
+        accentColor: "#3F4E3C",
+        illustration: "garden"
+      },
+      {
+        id: 10,
+        code: "Quẻ #10 · Quay Về Chữa Lành",
+        lines: [
+          "Hãy quay về chữa lành",
+          "Rồi lòng còn biến động",
+          "Tìm lại con mắt xanh",
+          "Thấy đời vui hơn mộng"
+        ],
+        prompt: "Vết thương hay sự mỏi mệt nào bên trong đang cần bạn dịu dàng quay về chăm sóc trước khi bước tiếp hành trình mới?",
+        themeBg: "from-[#EFE8DC] via-[#E2D6C1] to-[#CFC0A3]",
+        accentColor: "#2D5A4C",
+        illustration: "healing-shore"
+      },
+      {
+        id: 11,
+        code: "Quẻ #11 · Dòng Sông Ở Lại",
+        lines: [
+          "Chiếc lá nào vẫn xanh",
+          "Dòng sông luôn ở lại",
+          "Để chiếc lục bình anh",
+          "Trao truyền lời thơm mãi"
+        ],
+        prompt: "Bạn muốn trao truyền giá trị tử tế nào cho cộng đồng và những huynh đệ đi sau như dòng sông nâng đỡ lục bình?",
+        themeBg: "from-[#2D3E5E] via-[#22304A] to-[#172136]",
+        accentColor: "#E5C158",
+        darkCard: true,
+        illustration: "moon-river"
+      },
+      {
+        id: 12,
+        code: "Quẻ #12 · Đường Huyền Thoại",
+        lines: [
+          "Chúc cho lòng bình yên",
+          "Nghe tình thương lên gọi",
+          "Công diễn cũng đã mềm",
+          "Bước lên đường huyền thoại"
+        ],
+        prompt: "Khi không còn phải đóng vai để làm hài lòng thế giới, tiếng gọi tình thương bên trong đang dẫn bạn bước về hướng nào?",
+        themeBg: "from-[#E6ECEF] via-[#D2DEE3] to-[#B7C8D0]",
+        accentColor: "#1E3A3A",
+        illustration: "misty-path"
+      },
+      {
+        id: 13,
+        code: "Quẻ #13 · Trọn Vẹn Phút Giây Này",
+        lines: [
+          "Muốn biết ta là ai",
+          "Điều gì ý nghĩa sống",
+          "Trọn vẹn phút giây này",
+          "Nơi trái tim rung động"
+        ],
+        prompt: "Điều gì khi làm khiến trái tim bạn thực sự rung động, có chiều sâu và thấy đời sống trở nên đáng sống nhất?",
+        themeBg: "from-[#E3EEF4] via-[#C9DFEB] to-[#AACAD9]",
+        accentColor: "#1D4E68",
+        illustration: "heart-ripple"
+      },
+      {
+        id: 14,
+        code: "Quẻ #14 · Thuyền Về Neo Chốn Cũ",
+        lines: [
+          "Bao năm còn trôi nổi",
+          "Chưa yên bề bình yên",
+          "Thuyền về neo chốn cũ",
+          "Thấy đất trời an nhiên"
+        ],
+        prompt: "Đâu là 'bến neo' tinh thần giúp bạn tìm lại sự an nhiên mỗi khi cảm thấy chênh vênh giữa dòng đời?",
+        themeBg: "from-[#E6ECE8] via-[#CFE0D6] to-[#B2C9BC]",
+        accentColor: "#1E3A3A",
+        illustration: "boat-harbor"
+      },
+      {
+        id: 15,
+        code: "Quẻ #15 · Mây Trắng Thong Dong",
+        lines: [
+          "Bận lòng chi năm nữa",
+          "Trăm năm nữa còn không",
+          "Xin về làm mây trắng",
+          "Thảnh thơi trời thong dong"
+        ],
+        prompt: "Nỗi lo âu xa xôi nào bạn có thể đặt xuống ngay lúc này để bước vào năm 2027 với tâm thế thảnh thơi như mây trắng?",
+        themeBg: "from-[#E6F0E4] via-[#CFE2CB] to-[#B2CEAD]",
+        accentColor: "#2E5A36",
+        illustration: "white-cloud"
+      }
+    ];
+
+    // 2. DỮ LIỆU MẪU VƯỜN CHIA SẺ HUYNH ĐỆ (CÓ SẴN 5 CHIA SẺ SÂU SẮC)
+    let communityPosts = [
+      {
+        id: "post-1",
+        author: "HĐ Khai Nguyên",
+        course: "Khóa K03 · MTT Sài Gòn",
+        timestamp: "2 giờ trước",
+        cardId: 2,
+        pillar: "Sự nghiệp tỉnh thức",
+        cardFeeling: "Đọc câu 'Ta đã tìm thế đứng / Hay vẫn còn lăng xăng?' mà giật mình. Suốt nửa cuối năm 2026 mình cứ chạy theo hết dự án này đến cơ hội khác vì sợ bỏ lỡ, tâm trí lúc nào cũng xao động.",
+        yearReview: "Biết ơn những buổi 'Ngồi chơi' cùng các huynh đệ ở Sài Gòn đã giúp mình nhận ra mình không đơn độc khi xuống núi. Bài học lớn nhất là: chậm lại một nhịp để phân biệt đâu là nhu cầu thật và đâu là nỗi sợ.",
+        intentions2027: "Năm 2027 mình dự định tập trung sâu vào mảng Công nghệ giáo dục tỉnh thức, đồng thời góp sức cùng team kỹ thuật xây dựng nền tảng kết nối cho Hệ sinh thái MTT. Mong được kết nối với các anh chị Mentor mảng Product!",
+        empathyCount: 18,
+        empathizedByMe: false,
+        comments: [
+          {
+            id: "c-101",
+            author: "HĐ Đồng Tâm",
+            course: "Khóa K02",
+            text: "Thương gửi huynh Khai Nguyên năng lượng bình an! Câu hỏi 'tìm thế đứng hay vẫn còn lăng xăng' cũng chạm vào mình rất sâu. Hẹn huynh cùng đồng hành trong team nền tảng năm nay nhé.",
+            time: "1 giờ trước"
+          },
+          {
+            id: "c-102",
+            author: "HĐ Hòa Hiệp",
+            course: "Khóa K04",
+            text: "Rất trân quý tâm huyết của huynh dành cho mảng giáo dục tỉnh thức. Chúc huynh năm 2027 thật vững chãi!",
+            time: "42 phút trước"
+          }
+        ]
+      },
+      {
+        id: "post-2",
+        author: "HĐ Pha Lê",
+        course: "Khóa K04 · MTT Hà Nội - Bắc Ninh",
+        timestamp: "5 giờ trước",
+        cardId: 10,
+        pillar: "Chữa lành",
+        cardFeeling: "Lá bài 'Hãy quay về chữa lành / Rồi lòng còn biến động / Tìm lại con mắt xanh / Thấy đời vui hơn mộng' như một cái ôm dịu dàng đúng lúc mình đang hơi kiệt sức cuối năm.",
+        yearReview: "2026 là năm mình học cách chấp nhận sự mong manh của bản thân. Biết ơn gia đình và sự lắng nghe không phán xét từ nhóm huynh đệ miền Bắc những ngày mình chênh vênh nhất.",
+        intentions2027: "Quý 1 năm 2027 mình ưu tiên dành thời gian nghỉ ngơi, thực tập thiền hành mỗi sáng và tham gia phụng sự truyền thông nhẹ nhàng cho các buổi sinh hoạt cộng đồng.",
+        empathyCount: 24,
+        empathizedByMe: true,
+        comments: [
+          {
+            id: "c-201",
+            author: "HĐ Ngọc Trúc",
+            course: "Khóa K04",
+            text: "Ôm Pha Lê thật chặt từ xa! Quay về chăm sóc khu vườn tâm của mình là điều tuyệt vời nhất lúc này rồi.",
+            time: "3 giờ trước"
+          }
+        ]
+      },
+      {
+        id: "post-3",
+        author: "HĐ Bất Biến",
+        course: "Khóa K01 · Nhóm Kết Nối",
+        timestamp: "1 ngày trước",
+        cardId: 11,
+        pillar: "Phụng sự",
+        cardFeeling: "Nhận được quẻ 'Dòng sông luôn ở lại / Để chiếc lục bình anh / Trao truyền lời thơm mãi' khiến mình thấy rõ hơn vai trò của thế hệ đi trước trong hệ sinh thái 4 vòng kết nối.",
+        yearReview: "Một năm nhiều thử thách trong công việc kinh doanh nhưng nhờ giữ được nếp sống chánh niệm nên mình không bị cuốn vào sự hơn thua. Biết ơn anh Chương và các huynh đệ đã cùng nhau ươm mầm dự án Đồng hành.",
+        intentions2027: "Năm 2027 mình nguyện làm cầu nối vững vàng giúp các huynh đệ trẻ mới xuống núi tìm được môi trường thực tập lành mạnh ở Vòng 4 và kết nối được với các anh chị Mentor tâm huyết.",
+        empathyCount: 31,
+        empathizedByMe: false,
+        comments: [
+          {
+            id: "c-301",
+            author: "HĐ Hiện Hữu",
+            course: "Khóa K05",
+            text: "Đọc chia sẻ của huynh Bất Biến mà tụi em thế hệ sau thấy ấm lòng và vững tin hơn rất nhiều khi bước ra đời sống!",
+            time: "20 giờ trước"
+          }
+        ]
+      },
+      {
+        id: "post-4",
+        author: "HĐ Hoa Khai",
+        course: "Khóa K05 · Tình nguyện viên",
+        timestamp: "1 ngày trước",
+        cardId: 8,
+        pillar: "Thiền tập",
+        cardFeeling: "'Người ngồi yên lặng lẽ / Gần gũi đất trời hơn' – lời nhắc nhở giản dị mà thấm thía cho một đứa hay suy nghĩ nhiều như mình.",
+        yearReview: "Năm qua mình đã hoàn thành khóa đào luyện và bắt đầu tập tành đi làm lại. Có những lúc áp lực KPI làm mình quên thở, may mà có chuông chánh niệm và tin nhắn hỏi thăm của huynh đệ kéo mình trở về.",
+        intentions2027: "Thực tập giữ 30 phút ngồi yên mỗi tối trước khi ngủ, bớt lướt mạng xã hội và rèn luyện kỹ năng viết lách, biên tập nội dung để lan tỏa những câu chuyện đẹp của cộng đồng.",
+        empathyCount: 15,
+        empathizedByMe: false,
+        comments: []
+      }
+    ];
+
+    // Trạng thái ứng dụng
+    let currentCard = null;
+    let activeFilter = "Tất cả";
+
+    // 3. TẠO TRANH MINH HỌA MÀU NƯỚC SVG NGHỆ THUẬT CHO TỪNG LÁ BÀI
+    function getCardIllustrationSVG(type, accentColor) {
+      switch (type) {
+        case "torii":
+          return `
+            <svg viewBox="0 0 240 130" class="w-full h-full object-cover">
+              <defs>
+                <radialGradient id="sunGlow" cx="50%" cy="65%" r="55%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/>
+                  <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="130" fill="url(#sunGlow)"/>
+              <path d="M0 105 Q60 92 120 102 T240 96 L240 130 L0 130 Z" fill="#D6C1A9" opacity="0.55"/>
+              <!-- Cổng tâm linh & ánh sáng -->
+              <path d="M68 38 Q120 46 172 38 L168 44 Q120 51 72 44 Z" fill="#8B261D"/>
+              <rect x="78" y="54" width="84" height="5" rx="2" fill="#8B261D"/>
+              <rect x="88" y="42" width="7" height="68" fill="#7A1F17"/>
+              <rect x="145" y="42" width="7" height="68" fill="#7A1F17"/>
+              <rect x="117" y="44" width="6" height="12" fill="#7A1F17"/>
+              <circle cx="120" cy="78" r="14" fill="#FEF3C7" opacity="0.85"/>
+            </svg>`;
+        case "snow-walkers":
+          return `
+            <svg viewBox="0 0 240 130" class="w-full h-full">
+              <circle cx="185" cy="34" r="16" fill="#FFFFFF" opacity="0.75"/>
+              <path d="M0 88 Q70 72 140 86 T240 78 L240 130 L0 130 Z" fill="#94A3B8" opacity="0.35"/>
+              <path d="M0 102 Q90 92 170 104 T240 98 L240 130 L0 130 Z" fill="#CBD5E1" opacity="0.7"/>
+              <!-- Dòng sông uốn lượn -->
+              <path d="M105 84 Q125 96 95 110 T115 130" stroke="#64748B" stroke-width="6" fill="none" opacity="0.45" stroke-linecap="round"/>
+              <!-- Hai bóng người đồng hành -->
+              <circle cx="82" cy="76" r="3.5" fill="#1E293B"/>
+              <path d="M78 81 L86 81 L88 94 L76 94 Z" fill="#1E293B"/>
+              <circle cx="96" cy="79" r="3" fill="#334155"/>
+              <path d="M93 83 L99 83 L101 94 L91 94 Z" fill="#334155"/>
+            </svg>`;
+        case "moon-river":
+          return `
+            <svg viewBox="0 0 240 130" class="w-full h-full">
+              <circle cx="178" cy="38" r="18" fill="#FEF9C3" opacity="0.9"/>
+              <circle cx="178" cy="38" r="28" fill="#FEF08A" opacity="0.2"/>
+              <path d="M0 92 Q80 84 160 94 T240 88 L240 130 L0 130 Z" fill="#0F172A" opacity="0.65"/>
+              <!-- Ánh trăng trên sông -->
+              <ellipse cx="178" cy="106" rx="22" ry="3" fill="#FDE047" opacity="0.4"/>
+              <ellipse cx="172" cy="115" rx="14" ry="2" fill="#FDE047" opacity="0.3"/>
+              <!-- Chiếc lá / lục bình trôi -->
+              <path d="M58 104 Q72 98 84 104 Q72 109 58 104 Z" fill="#34D399" opacity="0.75"/>
+            </svg>`;
+        default:
+          return `
+            <svg viewBox="0 0 240 130" class="w-full h-full">
+              <defs>
+                <radialGradient id="calmOrb-${type}" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                  <stop offset="70%" stop-color="${accentColor}" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+              </defs>
+              <circle cx="120" cy="58" r="52" fill="url(#calmOrb-${type})"/>
+              <path d="M0 96 Q65 82 130 94 T240 88 L240 130 L0 130 Z" fill="${accentColor}" opacity="0.16"/>
+              <path d="M0 108 Q85 98 165 109 T240 103 L240 130 L0 130 Z" fill="${accentColor}" opacity="0.25"/>
+              <!-- Búp sen / đóa hoa thanh tịnh -->
+              <g transform="translate(120, 74)">
+                <path d="M0 -22 C-8 -10 -10 2 0 10 C10 2 8 -10 0 -22 Z" fill="${accentColor}" opacity="0.75"/>
+                <path d="M-4 -14 C-16 -8 -18 4 -4 10 C-2 2 -2 -6 -4 -14 Z" fill="${accentColor}" opacity="0.45"/>
+                <path d="M4 -14 C16 -8 18 4 4 10 C2 2 2 -6 4 -14 Z" fill="${accentColor}" opacity="0.45"/>
+                <path d="M-24 14 Q0 19 24 14" stroke="${accentColor}" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+              </g>
+            </svg>`;
+      }
+    }
+
+    // 4. RENDER GIAO DIỆN MẶT TRƯỚC LÁ BÀI BÓI TÂM (DÙNG CHO CẢ MÀN HÌNH CHÍNH & MODAL)
+    function renderCardFaceHTML(card) {
+      const isDark = card.darkCard === true;
+      const textColor = isDark ? "text-paper-100" : "text-slate-800";
+      const subTextColor = isDark ? "text-gold-300/80" : "text-slate-500";
+
+      return `
+        <div class="w-full h-full bg-gradient-to-b ${card.themeBg} p-4 sm:p-5 flex flex-col justify-between relative select-none">
+          <!-- Viền chỉ mảnh bên trong lá bài -->
+          <div class="w-full h-full border ${isDark ? 'border-gold-400/35' : 'border-slate-800/15'} rounded-2xl flex flex-col justify-between overflow-hidden bg-white/15 backdrop-blur-[1px]">
+            
+            <!-- Phần trên: Mã quẻ & Ấn triện Bói Tâm -->
+            <div class="px-4 pt-3.5 flex items-center justify-between">
+              <span class="text-[11px] font-medium tracking-wider uppercase ${subTextColor}">${card.code}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-display italic font-semibold text-sm ${isDark ? 'text-gold-300' : 'text-cinnabar-800'}">Bói Tâm</span>
+                <span class="w-4 h-4 rounded-sm bg-cinnabar-700 text-paper-50 text-[9px] font-serif flex items-center justify-center shadow-sm">印</span>
+              </div>
+            </div>
+
+            <!-- Phần giữa: 4 câu thơ thiền 5 chữ -->
+            <div class="px-5 py-4 flex-1 flex flex-col items-center justify-center text-center">
+              <div class="space-y-2.5 font-serif text-xl sm:text-[22px] font-semibold leading-relaxed tracking-wide ${textColor}">
+                ${card.lines.map(line => `<p>${line}</p>`).join('')}
+              </div>
+            </div>
+
+            <!-- Phần dưới: Tranh minh họa màu nước -->
+            <div class="h-32 sm:h-36 w-full relative overflow-hidden border-t ${isDark ? 'border-gold-400/20' : 'border-slate-800/10'}">
+              ${getCardIllustrationSVG(card.illustration, card.accentColor)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. XỬ LÝ BỐC BÀI & HIỆU ỨNG LẬT THẺ 3D
+    function drawCard(seedIndex = null) {
+      // Chọn ngẫu nhiên một lá bài từ bộ 15 lá
+      const randomIdx = Math.floor(Math.random() * BOI_TAM_CARDS.length);
+      currentCard = BOI_TAM_CARDS[randomIdx];
+
+      // Cập nhật nội dung mặt trước lá bài
+      const cardFrontEl = document.getElementById("revealed-card-front");
+      cardFrontEl.innerHTML = renderCardFaceHTML(currentCard);
+
+      // Cập nhật lời gợi mở & badge trên tờ giấy chia sẻ
+      document.getElementById("card-reflection-prompt").textContent = `"${currentCard.prompt}"`;
+      document.getElementById("selected-card-badge").textContent = currentCard.code;
+
+      // Chuyển đổi trạng thái hiển thị
+      document.getElementById("deck-initial-state").classList.add("hidden");
+      const revealedState = document.getElementById("card-revealed-state");
+      revealedState.classList.remove("hidden");
+      revealedState.classList.add("flex");
+
+      // Đặt lại góc lật và kích hoạt hiệu ứng lật 3D mượt mà
+      const flipInner = document.getElementById("flip-card-inner");
+      flipInner.classList.remove("is-flipped");
+      setTimeout(() => {
+        flipInner.classList.add("is-flipped");
+      }, 120);
+
+      // Mở rộng bố cục 2 cột để hiển thị Tờ Giấy Chia Sẻ bên cạnh
+      const cardCol = document.getElementById("card-stage-col");
+      cardCol.classList.remove("lg:col-span-12");
+      cardCol.classList.add("lg:col-span-5");
+
+      const paperCol = document.getElementById("reflection-paper-col");
+      paperCol.classList.remove("hidden");
+      setTimeout(() => {
+        paperCol.classList.remove("opacity-0", "translate-y-4");
+      }, 350);
+
+      showToast(`Bạn vừa gieo được ${currentCard.code}. Mời bạn lắng lòng chiêm nghiệm.`);
+    }
+
+    function redrawCard() {
+      const flipInner = document.getElementById("flip-card-inner");
+      flipInner.classList.remove("is-flipped");
+
+      setTimeout(() => {
+        // Chọn một lá bài khác với lá hiện tại
+        let nextCard = currentCard;
+        while (nextCard.id === currentCard.id) {
+          nextCard = BOI_TAM_CARDS[Math.floor(Math.random() * BOI_TAM_CARDS.length)];
+        }
+        currentCard = nextCard;
+        document.getElementById("revealed-card-front").innerHTML = renderCardFaceHTML(currentCard);
+        document.getElementById("card-reflection-prompt").textContent = `"${currentCard.prompt}"`;
+        document.getElementById("selected-card-badge").textContent = currentCard.code;
+        flipInner.classList.add("is-flipped");
+        showToast(`Đã gieo lại ${currentCard.code}.`);
+      }, 450);
+    }
+
+    // 6. GỬI TỜ GIẤY CHIA SẺ LÊN VƯỜN CHIA SẺ HUYNH ĐỆ
+    function submitReflection(event) {
+      event.preventDefault();
+      if (!currentCard) {
+        showToast("Mời huynh đệ gieo một quẻ Bói Tâm trước khi gửi chia sẻ nhé!");
+        return;
+      }
+
+      const author = document.getElementById("input-name").value.trim() || "Huynh đệ Ẩn danh";
+      const course = document.getElementById("input-course").value.trim() || "Vòng 1 · MTT";
+      const cardFeeling = document.getElementById("input-card-feeling").value.trim();
+      const yearReview = document.getElementById("input-year-review").value.trim();
+      const intentions2027 = document.getElementById("input-intentions-2027").value.trim();
+      const pillar = document.querySelector('input[name="pillar"]:checked').value;
+
+      // Đồng bộ tên hiển thị trên header
+      document.getElementById("desktop-user-name").textContent = author;
+      document.getElementById("desktop-user-course").textContent = course;
+      document.getElementById("mobile-user-name").textContent = author.replace("HĐ ", "");
+
+      // Tạo bài chia sẻ mới đưa lên đầu dòng chảy
+      const newPost = {
+        id: "post-" + Date.now(),
+        author,
+        course,
+        timestamp: "Vừa xong",
+        cardId: currentCard.id,
+        pillar,
+        cardFeeling,
+        yearReview,
+        intentions2027,
+        empathyCount: 1,
+        empathizedByMe: true,
+        comments: []
+      };
+
+      communityPosts.unshift(newPost);
+
+      // Xóa nội dung các ô textarea để sẵn sàng cho lần sau
+      document.getElementById("input-card-feeling").value = "";
+      document.getElementById("input-year-review").value = "";
+      document.getElementById("input-intentions-2027").value = "";
+
+      // Cập nhật số lượng & chuyển sang Tab Vườn Chia Sẻ
+      updateGardenBadge();
+      activeFilter = "Tất cả";
+      updateFilterButtonsUI();
+      renderPosts();
+      switchTab("garden");
+
+      showToast("Tờ giấy tâm tình của bạn đã được gửi vào Vườn Chia Sẻ Huynh Đệ!");
+    }
+
+    // 7. CHUYỂN ĐỔI TAB GIỮA GIEO QUẺ & VƯỜN CHIA SẺ
+    function switchTab(tabName) {
+      const viewDraw = document.getElementById("view-draw");
+      const viewGarden = document.getElementById("view-garden");
+      const btnDraw = document.getElementById("tab-btn-draw");
+      const btnGarden = document.getElementById("tab-btn-garden");
+
+      const activeClasses = ["bg-gradient-to-r", "from-jade-800", "to-jade-900", "text-gold-300", "border", "border-gold-500/40", "shadow-sm"];
+      const inactiveClasses = ["text-slate-400", "hover:text-paper-100"];
+
+      if (tabName === "draw") {
+        viewDraw.classList.remove("hidden");
+        viewGarden.classList.add("hidden");
+        btnDraw.classList.add(...activeClasses);
+        btnDraw.classList.remove(...inactiveClasses);
+        btnGarden.classList.remove(...activeClasses);
+        btnGarden.classList.add(...inactiveClasses);
+      } else {
+        viewDraw.classList.add("hidden");
+        viewGarden.classList.remove("hidden");
+        btnGarden.classList.add(...activeClasses);
+        btnGarden.classList.remove(...inactiveClasses);
+        btnDraw.classList.remove(...activeClasses);
+        btnDraw.classList.add(...inactiveClasses);
+        renderPosts();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 8. LỌC & RENDER DANH SÁCH VƯỜN CHIA SẺ HUYNH ĐỆ
+    function setFilter(pillar) {
+      activeFilter = pillar;
+      updateFilterButtonsUI();
+      renderPosts();
+    }
+
+    function updateFilterButtonsUI() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const isSelected = btn.getAttribute("data-filter") === activeFilter;
+        if (isSelected) {
+          btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40 whitespace-nowrap transition-all cursor-pointer";
+        } else {
+          btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent whitespace-nowrap transition-all cursor-pointer";
+        }
+      });
+    }
+
+    function updateGardenBadge() {
+      document.getElementById("garden-count-badge").textContent = communityPosts.length;
+    }
+
+    function getPillarBadgeStyle(pillar) {
+      switch (pillar) {
+        case "Thiền tập": return "bg-emerald-950/80 text-emerald-300 border-emerald-700/50";
+        case "Chữa lành": return "bg-sky-950/80 text-sky-300 border-sky-700/50";
+        case "Sự nghiệp tỉnh thức": return "bg-amber-950/80 text-amber-300 border-amber-700/50";
+        case "Phụng sự": return "bg-rose-950/80 text-rose-300 border-rose-700/50";
+        default: return "bg-slate-800 text-slate-300 border-slate-700";
+      }
+    }
+
+    function renderPosts() {
+      const feedEl = document.getElementById("posts-feed");
+      const query = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
+
+      const filtered = communityPosts.filter(post => {
+        const card = BOI_TAM_CARDS.find(c => c.id === post.cardId) || BOI_TAM_CARDS[0];
+        const matchPillar = activeFilter === "Tất cả" || post.pillar === activeFilter;
+        const searchableText = [
+          post.author,
+          post.course,
+          post.cardFeeling,
+          post.yearReview,
+          post.intentions2027,
+          card.lines.join(" "),
+          card.code
+        ].join(" ").toLowerCase();
+        const matchQuery = !query || searchableText.includes(query);
+        return matchPillar && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        feedEl.innerHTML = `
+          <div class="bg-night-800/50 border border-slate-800 rounded-3xl p-10 text-center space-y-3">
+            <p class="font-display text-lg text-paper-100">Chưa tìm thấy chia sẻ phù hợp</p>
+            <p class="text-sm text-slate-400">Thử thay đổi từ khóa tìm kiếm hoặc chọn bộ lọc "Tất cả chia sẻ" bạn nhé.</p>
+          </div>
+        `;
+        return;
+      }
+
+      feedEl.innerHTML = filtered.map(post => {
+        const card = BOI_TAM_CARDS.find(c => c.id === post.cardId) || BOI_TAM_CARDS[0];
+        const avatarLetter = post.author.replace(/^HĐ\s+/i, "").charAt(0).toUpperCase();
+
+        return `
+          <article class="bg-night-800/75 border border-slate-700/75 hover:border-gold-500/35 rounded-3xl p-5 sm:p-7 transition-all shadow-xl">
+            
+            <!-- Header bài viết: Thông tin Huynh Đệ & Tag Trục Thực Tập -->
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-700/60">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-jade-800 to-night-950 border border-gold-500/40 flex items-center justify-center font-serif font-bold text-lg text-gold-300 shrink-0">
+                  ${avatarLetter}
+                </div>
+                <div>
+                  <h3 class="font-semibold text-base sm:text-lg text-paper-100">${escapeHTML(post.author)}</h3>
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
+                    <span>${escapeHTML(post.course)}</span>
+                    <span>•</span>
+                    <span>${escapeHTML(post.timestamp)}</span>
+                  </div>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-medium border ${getPillarBadgeStyle(post.pillar)}">
+                ${escapeHTML(post.pillar)}
+              </span>
+            </div>
+
+            <!-- Thân bài: Mini-card Bói Tâm (Trái) & Nội dung 3 phần (Phải) -->
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              
+              <!-- Mini-card Bói Tâm (Bấm để xem phóng to) -->
+              <div class="md:col-span-4 lg:col-span-3">
+                <button onclick="openCardModal(${card.id})" type="button"
+                  class="w-full text-left group rounded-2xl overflow-hidden border border-gold-500/35 bg-gradient-to-b ${card.themeBg} p-3.5 shadow-md hover:shadow-gold-500/20 hover:-translate-y-0.5 transition-all cursor-pointer relative">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider ${card.darkCard ? 'text-gold-300' : 'text-cinnabar-800'}">Bói Tâm 2027</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/10 ${card.darkCard ? 'text-paper-100' : 'text-slate-700'} group-hover:bg-gold-500 group-hover:text-night-950 transition-colors">Phóng to</span>
+                  </div>
+                  <div class="font-serif text-sm sm:text-[15px] font-semibold leading-snug space-y-1 ${card.darkCard ? 'text-paper-100' : 'text-slate-800'}">
+                    ${card.lines.map(l => `<p>${l}</p>`).join('')}
+                  </div>
+                  <div class="mt-2.5 pt-2 border-t ${card.darkCard ? 'border-white/15 text-gold-300/80' : 'border-slate-800/10 text-slate-600'} flex items-center justify-between text-[11px]">
+                    <span class="font-serif italic">Miền Tỉnh Thức</span>
+                    <span>${card.code.split('·')[0].trim()}</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- 3 phần chia sẻ rõ ràng, dễ đọc -->
+              <div class="md:col-span-8 lg:col-span-9 space-y-4">
+                <!-- Phần 1 -->
+                <div class="bg-night-900/65 rounded-2xl p-4 border border-slate-800/90">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1.5 flex items-center gap-1.5">
+                    <span>✦ Cảm nhận khi nhận quẻ Bói Tâm</span>
+                  </h4>
+                  <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHTML(post.cardFeeling)}</p>
+                </div>
+
+                <!-- Phần 2 & 3 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="bg-night-900/50 rounded-2xl p-4 border border-slate-800/80">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1.5">
+                      🍂 Gói ghém cuối năm 2026
+                    </h4>
+                    <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHTML(post.yearReview)}</p>
+                  </div>
+                  <div class="bg-jade-900/35 rounded-2xl p-4 border border-jade-800/60">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-emerald-300/90 mb-1.5">
+                      🌱 Dự định thực tập 2027
+                    </h4>
+                    <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHTML(post.intentions2027)}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thanh Tương Tác: Nút Đồng Cảm Duy Nhất & Bình Luận -->
+            <div class="mt-6 pt-4 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="toggleEmpathy('${post.id}')" type="button"
+                class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                  post.empathizedByMe
+                    ? 'bg-gold-500/20 text-gold-300 border border-gold-400/60 shadow-sm'
+                    : 'bg-night-900/80 text-slate-300 hover:text-gold-300 border border-slate-700 hover:border-gold-500/40'
+                }">
+                <!-- Biểu tượng búp sen đồng cảm -->
+                <svg class="w-4 h-4 ${post.empathizedByMe ? 'text-gold-400' : 'text-slate-400'}" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C9.5 6 8 9.5 8 13c0 2.5 1.8 4.5 4 5 2.2-.5 4-2.5 4-5 0-3.5-1.5-7-4-11zm-6.5 7.5C4 11.5 3.5 14 4.5 16c1 2 3.2 3 5.5 2.5-1.5-1.8-2.5-4.5-4.5-9zm13 0c-2 4.5-3 7.2-4.5 9 2.3.5 4.5-.5 5.5-2.5 1-2 .5-4.5-1-6.5z"/>
+                </svg>
+                <span>Đồng cảm · Gửi bình an</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${post.empathizedByMe ? 'bg-gold-400 text-night-950' : 'bg-slate-800 text-slate-300'}">
+                  ${post.empathyCount}
+                </span>
+              </button>
+
+              <span class="text-xs text-slate-400">
+                ${post.comments.length} lời chia sẻ nâng đỡ bên dưới
+              </span>
+            </div>
+
+            <!-- Khu vực Bình Luận (Comments) của Huynh Đệ -->
+            <div class="mt-4 bg-night-900/60 rounded-2xl p-4 border border-slate-800/80 space-y-3.5">
+              
+              <!-- Danh sách các bình luận hiện có -->
+              <div class="space-y-3" id="comments-list-${post.id}">
+                ${post.comments.map(c => `
+                  <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+                    <div class="w-7 h-7 rounded-full bg-jade-800/90 border border-gold-500/30 text-gold-300 font-serif font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      ${escapeHTML(c.author.replace(/^HĐ\s+/i, "").charAt(0).toUpperCase())}
+                    </div>
+                    <div class="flex-1 bg-night-800/90 rounded-2xl px-3.5 py-2.5 border border-slate-700/60">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-semibold text-paper-100 text-xs">${escapeHTML(c.author)} <span class="font-normal text-slate-400">· ${escapeHTML(c.course)}</span></span>
+                        <span class="text-[11px] text-slate-500">${escapeHTML(c.time)}</span>
+                      </div>
+                      <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">${escapeHTML(c.text)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Ô nhập bình luận trực tiếp -->
+              <form onsubmit="addComment(event, '${post.id}')" class="flex items-center gap-2 pt-1">
+                <input id="comment-input-${post.id}" type="text" required
+                  placeholder="Viết đôi lời lắng nghe, đồng hành cùng ${escapeHTML(post.author)}..."
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-night-950 border border-slate-700/80 text-xs sm:text-sm text-paper-100 placeholder-slate-500 focus:outline-none focus:border-gold-500/60" />
+                <button type="submit"
+                  class="px-4 py-2.5 rounded-xl bg-jade-800 hover:bg-jade-900 text-gold-300 border border-gold-500/35 text-xs sm:text-sm font-semibold transition-colors shrink-0 cursor-pointer">
+                  Gửi lời chúc
+                </button>
+              </form>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 9. TƯƠNG TÁC ĐỒNG CẢM & THÊM BÌNH LUẬN MỚI
+    function toggleEmpathy(postId) {
+      const post = communityPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      if (post.empathizedByMe) {
+        post.empathizedByMe = false;
+        post.empathyCount = Math.max(0, post.empathyCount - 1);
+      } else {
+        post.empathizedByMe = true;
+        post.empathyCount += 1;
+        showToast(`Đã gửi niệm đồng cảm & bình an tới ${post.author}.`);
+      }
+      renderPosts();
+    }
+
+    function addComment(event, postId) {
+      event.preventDefault();
+      const inputEl = document.getElementById(`comment-input-${postId}`);
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const post = communityPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      const currentUserName = document.getElementById("input-name").value.trim() || "HĐ An Nhiên";
+      const currentUserCourse = (document.getElementById("input-course").value.trim() || "Khóa K05").split("·")[0].trim();
+
+      post.comments.push({
+        id: "c-" + Date.now(),
+        author: currentUserName,
+        course: currentUserCourse,
+        text: text,
+        time: "Vừa xong"
+      });
+
+      renderPosts();
+      showToast("Đã gửi lời nâng đỡ của bạn tới huynh đệ.");
+    }
+
+    // 10. MODAL PHÓNG TO LÁ BÀI BÓI TÂM
+    function openCardModal(cardId) {
+      const card = BOI_TAM_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+
+      const container = document.getElementById("modal-card-container");
+      container.innerHTML = `
+        <div class="w-full h-[490px] rounded-3xl overflow-hidden shadow-2xl border-2 border-gold-400/60">
+          ${renderCardFaceHTML(card)}
+        </div>
+        <div class="mt-3 bg-night-900/95 border border-gold-500/30 rounded-2xl p-3.5 text-center">
+          <p class="text-xs text-slate-300 italic">"${card.prompt}"</p>
+        </div>
+      `;
+
+      const modal = document.getElementById("card-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCardModal(event) {
+      if (event && event.target !== document.getElementById("card-modal")) return;
+      const modal = document.getElementById("card-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // 11. TIỆN ÍCH HIỂN THỊ THÔNG BÁO & BẢO MẬT HTML
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = msg;
+
+      toast.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+      }, 3600);
+    }
+
+    function openProfileQuickEdit() {
+      switchTab("draw");
+      showToast("Bạn có thể chỉnh sửa Pháp danh & Khóa học trên Tờ Giấy Tâm Tình.");
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Khởi tạo giao diện ban đầu
+    window.addEventListener("DOMContentLoaded", () => {
+      updateGardenBadge();
+      renderPosts();
+    });
+  </script>
+</body>
+</html>
