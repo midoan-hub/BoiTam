@@ -1,0 +1,6 @@
+{
+  "name": "Gieo Quẻ Bói Tâm & Chia Sẻ Hành Trình 2027",
+  "description": "Ứng dụng gieo quẻ Bói Tâm đầu năm 2027 và không gian chia sẻ hành trình thực tập, chữa lành, phụng sự cùng huynh đệ Miền Tỉnh Thức.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
