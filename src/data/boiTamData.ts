@@ -5,7 +5,7 @@ export interface BoiTamCard {
   prompt: string;
   themeBg: string;
   accentColor: string;
-  darkCard?: boolean;
+  washSecondary: string;
   illustration: string;
 }
 
@@ -41,7 +41,7 @@ export interface CommunityPost {
 export const BOI_TAM_CARDS: BoiTamCard[] = [
   {
     id: 1,
-    code: 'Quẻ #01 · Trí Tuệ & Vị Tha',
+    code: 'Quẻ 01 · Trí Tuệ & Vị Tha',
     lines: [
       'Lấy trí tuệ ngời đèn',
       'Thắp lên vùng ánh sáng',
@@ -50,13 +50,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Khi soi chiếu một vấn đề bằng sự hiểu biết và lòng bao dung, góc khuất nào trong bạn hoặc người thương sẽ được sưởi ấm?',
-    themeBg: 'from-[#F5EDE1] via-[#EBDCCB] to-[#DFC8AE]',
-    accentColor: '#9B2226',
+    themeBg: 'from-[#FCF9F3] via-[#F9EFE3] to-[#F3E2CE]',
+    accentColor: '#B56455',
+    washSecondary: '#E7B98A',
     illustration: 'torii',
   },
   {
     id: 2,
-    code: 'Quẻ #02 · Thế Đứng Vững Chãi',
+    code: 'Quẻ 02 · Thế Đứng Vững Chãi',
     lines: [
       'Như muôn đời sông chảy',
       'Mặc tuyết phủ sương giăng',
@@ -65,13 +66,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Giữa những biến động của đời sống mưu sinh, đâu là điểm tựa bình yên bên trong giúp bạn đứng vững mà không bị cuốn trôi?',
-    themeBg: 'from-[#E6E9EF] via-[#D4DCE6] to-[#BCC8D6]',
-    accentColor: '#1E3A3A',
+    themeBg: 'from-[#F7FAFC] via-[#EBF2F6] to-[#DCE8EE]',
+    accentColor: '#4B748A',
+    washSecondary: '#9EC1CF',
     illustration: 'snow-walkers',
   },
   {
     id: 3,
-    code: 'Quẻ #03 · Yêu Sự Thật',
+    code: 'Quẻ 03 · Yêu Sự Thật',
     lines: [
       'Tạm biệt tôi hôm qua',
       'Chưa biết yêu sự thật',
@@ -80,13 +82,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Có điều gì của ngày hôm qua bạn sẵn sàng buông xuống để đón nhận trọn vẹn sự thật mầu nhiệm đang có mặt hôm nay?',
-    themeBg: 'from-[#FBF3E4] via-[#F4E3C3] to-[#E8CFA1]',
-    accentColor: '#B45309',
+    themeBg: 'from-[#FDF9F5] via-[#FAF0E6] to-[#F4DEC9]',
+    accentColor: '#C27D4E',
+    washSecondary: '#EBBFA4',
     illustration: 'flower-girl',
   },
   {
     id: 4,
-    code: 'Quẻ #04 · Trở Lại Chân Thật',
+    code: 'Quẻ 04 · Trở Lại Chân Thật',
     lines: [
       'Bất thường nằm ở đâu',
       'Trong cái tôi giả lập?',
@@ -95,13 +98,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Nếu được bắt đầu lại một điều gì đó một cách mộc mạc, không gồng mình chứng tỏ, bạn sẽ chọn làm gì đầu tiên?',
-    themeBg: 'from-[#DDD8EB] via-[#C3BBD9] to-[#9E94BD]',
-    accentColor: '#3B2F63',
+    themeBg: 'from-[#FAF8FC] via-[#F1ECF7] to-[#E5DDF0]',
+    accentColor: '#6B5B8C',
+    washSecondary: '#B9ADD3',
     illustration: 'cosmos',
   },
   {
     id: 5,
-    code: 'Quẻ #05 · Giọt Nắng Niềm Tin',
+    code: 'Quẻ 05 · Giọt Nắng Niềm Tin',
     lines: [
       'Chưa tìm thấy chính mình',
       'Càng đi càng lạc lối',
@@ -110,13 +114,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       "Thay vì tìm kiếm câu trả lời ở thật xa, một 'giọt nắng mới' nhỏ bé nào ngay trong hiện tại đang nuôi dưỡng niềm tin của bạn?",
-    themeBg: 'from-[#FAF0E4] via-[#F2DEC6] to-[#E5C5A3]',
-    accentColor: '#B45309',
+    themeBg: 'from-[#FEFCF6] via-[#FAF3DF] to-[#F2E4C2]',
+    accentColor: '#A57C34',
+    washSecondary: '#E6C987',
     illustration: 'sunbeams',
   },
   {
     id: 6,
-    code: 'Quẻ #06 · Hạnh Phúc Ở Đây Rồi',
+    code: 'Quẻ 06 · Hạnh Phúc Ở Đây Rồi',
     lines: [
       'Mỉm cười nhìn đóa hoa',
       'Lòng nghi ngờ tan vỡ',
@@ -125,13 +130,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Những điều kiện bình an nào đã có sẵn quanh bạn ngay giây phút này mà bấy lâu bạn vô tình đi tìm ở nơi khác?',
-    themeBg: 'from-[#DCE8F2] via-[#BDD3E6] to-[#98B8D4]',
-    accentColor: '#1E3A5F',
+    themeBg: 'from-[#F6FAFD] via-[#E8F2F9] to-[#D7E8F4]',
+    accentColor: '#467494',
+    washSecondary: '#9AC0D9',
     illustration: 'blue-flower',
   },
   {
     id: 7,
-    code: 'Quẻ #07 · Đột Phá Khuôn Mẫu',
+    code: 'Quẻ 07 · Đột Phá Khuôn Mẫu',
     lines: [
       'Tìm đâu ra chính mình',
       'Trong điều đầy khuôn mẫu',
@@ -140,13 +146,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Có thói quen hay vùng an toàn cũ kỹ nào đang giữ chân bạn? Một bước thử nghiệm nhỏ nào sẽ mở ra nhân duyên mới?',
-    themeBg: 'from-[#EAE3E3] via-[#D8CECE] to-[#C2B4B4]',
-    accentColor: '#5C2B29',
+    themeBg: 'from-[#FDF8F7] via-[#F7EAE7] to-[#EED7D2]',
+    accentColor: '#A65D57',
+    washSecondary: '#DFABA4',
     illustration: 'road-ride',
   },
   {
     id: 8,
-    code: 'Quẻ #08 · Ngồi Yên Lặng Lẽ',
+    code: 'Quẻ 08 · Ngồi Yên Lặng Lẽ',
     lines: [
       'Chim cuối ngày về tổ',
       'Bình minh sẽ hoàng hôn',
@@ -155,13 +162,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       "Trong lịch trình bận rộn năm 2027, bạn sẽ dành khoảng lặng nào mỗi ngày để thực sự 'về tổ' và ngồi yên với chính mình?",
-    themeBg: 'from-[#F3EAE0] via-[#E5D5C3] to-[#D2B99E]',
-    accentColor: '#6B4423',
+    themeBg: 'from-[#FCF8F3] via-[#F6ECE1] to-[#EADACA]',
+    accentColor: '#8E6849',
+    washSecondary: '#D8B696',
     illustration: 'sunset-rest',
   },
   {
     id: 9,
-    code: 'Quẻ #09 · Khu Vườn Hạt Mầm Xưa',
+    code: 'Quẻ 09 · Khu Vườn Hạt Mầm Xưa',
     lines: [
       'Lộ trình khu vườn cũ',
       'Ươm lại hạt mầm xưa',
@@ -170,13 +178,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       "Giữa rất nhiều ước muốn và dự định, thế nào là 'sống vừa đủ' để lòng bạn luôn thảnh thơi và tròn đầy?",
-    themeBg: 'from-[#EFECE6] via-[#DFD9CE] to-[#C9C0B1]',
-    accentColor: '#3F4E3C',
+    themeBg: 'from-[#F8FAF7] via-[#ECF2EA] to-[#DCE8D9]',
+    accentColor: '#486E56',
+    washSecondary: '#9EC2A8',
     illustration: 'garden',
   },
   {
     id: 10,
-    code: 'Quẻ #10 · Quay Về Chữa Lành',
+    code: 'Quẻ 10 · Quay Về Chữa Lành',
     lines: [
       'Hãy quay về chữa lành',
       'Rồi lòng còn biến động',
@@ -185,13 +194,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Vết thương hay sự mỏi mệt nào bên trong đang cần bạn dịu dàng quay về chăm sóc trước khi bước tiếp hành trình mới?',
-    themeBg: 'from-[#EFE8DC] via-[#E2D6C1] to-[#CFC0A3]',
-    accentColor: '#2D5A4C',
+    themeBg: 'from-[#F7FBF9] via-[#E8F3EE] to-[#D6E8DF]',
+    accentColor: '#3A6B5A',
+    washSecondary: '#95C2B2',
     illustration: 'healing-shore',
   },
   {
     id: 11,
-    code: 'Quẻ #11 · Dòng Sông Ở Lại',
+    code: 'Quẻ 11 · Dòng Sông Ở Lại',
     lines: [
       'Chiếc lá nào vẫn xanh',
       'Dòng sông luôn ở lại',
@@ -200,14 +210,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Bạn muốn trao truyền giá trị tử tế nào cho cộng đồng và những huynh đệ đi sau như dòng sông nâng đỡ lục bình?',
-    themeBg: 'from-[#2D3E5E] via-[#22304A] to-[#172136]',
-    accentColor: '#E5C158',
-    darkCard: true,
+    themeBg: 'from-[#F5F9FC] via-[#E7F0F7] to-[#D6E6F2]',
+    accentColor: '#436B8B',
+    washSecondary: '#96BBD6',
     illustration: 'moon-river',
   },
   {
     id: 12,
-    code: 'Quẻ #12 · Đường Huyền Thoại',
+    code: 'Quẻ 12 · Đường Huyền Thoại',
     lines: [
       'Chúc cho lòng bình yên',
       'Nghe tình thương lên gọi',
@@ -216,13 +226,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Khi không còn phải đóng vai để làm hài lòng thế giới, tiếng gọi tình thương bên trong đang dẫn bạn bước về hướng nào?',
-    themeBg: 'from-[#E6ECEF] via-[#D2DEE3] to-[#B7C8D0]',
-    accentColor: '#1E3A3A',
+    themeBg: 'from-[#F8FAFA] via-[#EAF1F1] to-[#DAE7E6]',
+    accentColor: '#3B6666',
+    washSecondary: '#96BDBD',
     illustration: 'misty-path',
   },
   {
     id: 13,
-    code: 'Quẻ #13 · Trọn Vẹn Phút Giây Này',
+    code: 'Quẻ 13 · Trọn Vẹn Phút Giây Này',
     lines: [
       'Muốn biết ta là ai',
       'Điều gì ý nghĩa sống',
@@ -231,13 +242,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Điều gì khi làm khiến trái tim bạn thực sự rung động, có chiều sâu và thấy đời sống trở nên đáng sống nhất?',
-    themeBg: 'from-[#E3EEF4] via-[#C9DFEB] to-[#AACAD9]',
-    accentColor: '#1D4E68',
+    themeBg: 'from-[#FDF7F8] via-[#F7E8EC] to-[#EED5DC]',
+    accentColor: '#9E5A6C',
+    washSecondary: '#D9A7B5',
     illustration: 'heart-ripple',
   },
   {
     id: 14,
-    code: 'Quẻ #14 · Thuyền Về Neo Chốn Cũ',
+    code: 'Quẻ 14 · Thuyền Về Neo Chốn Cũ',
     lines: [
       'Bao năm còn trôi nổi',
       'Chưa yên bề bình yên',
@@ -246,13 +258,14 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       "Đâu là 'bến neo' tinh thần giúp bạn tìm lại sự an nhiên mỗi khi cảm thấy chênh vênh giữa dòng đời?",
-    themeBg: 'from-[#E6ECE8] via-[#CFE0D6] to-[#B2C9BC]',
-    accentColor: '#1E3A3A',
+    themeBg: 'from-[#F6FAF8] via-[#E8F2EC] to-[#D5E6DC]',
+    accentColor: '#3B685B',
+    washSecondary: '#9AC0B2',
     illustration: 'boat-harbor',
   },
   {
     id: 15,
-    code: 'Quẻ #15 · Mây Trắng Thong Dong',
+    code: 'Quẻ 15 · Mây Trắng Thong Dong',
     lines: [
       'Bận lòng chi năm nữa',
       'Trăm năm nữa còn không',
@@ -261,8 +274,9 @@ export const BOI_TAM_CARDS: BoiTamCard[] = [
     ],
     prompt:
       'Nỗi lo âu xa xôi nào bạn có thể đặt xuống ngay lúc này để bước vào năm 2027 với tâm thế thảnh thơi như mây trắng?',
-    themeBg: 'from-[#E6F0E4] via-[#CFE2CB] to-[#B2CEAD]',
-    accentColor: '#2E5A36',
+    themeBg: 'from-[#F9FBF7] via-[#EDF4E8] to-[#DFECD7]',
+    accentColor: '#4D7349',
+    washSecondary: '#A8C89E',
     illustration: 'white-cloud',
   },
 ];

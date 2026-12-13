@@ -10,30 +10,47 @@ import {
 
 const STORAGE_KEY = 'boi-tam-2027-posts-v1';
 
-const PILLARS: { value: PracticePillar; label: string; shortLabel: string }[] = [
-  { value: 'Thiền tập', label: '🌿 Thiền tập & Chánh niệm', shortLabel: '🌿 Thiền tập' },
-  { value: 'Chữa lành', label: '💧 Chữa lành & Quay về', shortLabel: '💧 Chữa lành' },
-  {
-    value: 'Sự nghiệp tỉnh thức',
-    label: '🧭 Kỹ năng & Sự nghiệp tỉnh thức',
-    shortLabel: '🧭 Sự nghiệp tỉnh thức',
-  },
-  { value: 'Phụng sự', label: '🤝 Phụng sự cộng đồng', shortLabel: '🤝 Phụng sự' },
+const HERO_WATERCOLOR_IMG = '/src/assets/images/watercolor_zen_hero_1797150313985.jpg';
+const CARD_BACK_WATERCOLOR_IMG = '/src/assets/images/watercolor_card_back_1797150312607.jpg';
+const GARDEN_WATERCOLOR_IMG = '/src/assets/images/watercolor_garden_banner_1797150313218.jpg';
+
+const PILLARS: { value: PracticePillar; label: string }[] = [
+  { value: 'Thiền tập', label: 'Thiền tập & Chánh niệm' },
+  { value: 'Chữa lành', label: 'Chữa lành & Quay về' },
+  { value: 'Sự nghiệp tỉnh thức', label: 'Sự nghiệp tỉnh thức' },
+  { value: 'Phụng sự', label: 'Phụng sự cộng đồng' },
 ];
 
-function getPillarBadgeStyle(pillar: string): string {
-  switch (pillar) {
-    case 'Thiền tập':
-      return 'bg-emerald-950/80 text-emerald-300 border-emerald-700/50';
-    case 'Chữa lành':
-      return 'bg-sky-950/80 text-sky-300 border-sky-700/50';
-    case 'Sự nghiệp tỉnh thức':
-      return 'bg-amber-950/80 text-amber-300 border-amber-700/50';
-    case 'Phụng sự':
-      return 'bg-rose-950/80 text-rose-300 border-rose-700/50';
-    default:
-      return 'bg-slate-800 text-slate-300 border-slate-700';
-  }
+function CardBackArtwork({ featured = false }: { featured?: boolean }) {
+  return (
+    <div
+      className={`w-full h-full rounded-2xl overflow-hidden relative bg-gradient-to-br from-lotus-50 via-washi-50 to-celadon-50 border ${
+        featured ? 'border-lotus-400/50 shadow-card-float' : 'border-washi-300 shadow-watercolor'
+      }`}
+    >
+      <img
+        src={CARD_BACK_WATERCOLOR_IMG}
+        alt="Mặt sau lá bài Bói Tâm màu nước"
+        referrerPolicy="no-referrer"
+        className="absolute inset-0 w-full h-full object-cover opacity-90"
+      />
+      <div className="absolute inset-0 bg-washi-50/35" />
+      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-3 text-center">
+        <span
+          className={`font-serif italic font-semibold tracking-wide text-ink-900 ${
+            featured ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'
+          }`}
+        >
+          Bói Tâm
+        </span>
+        {featured && (
+          <span className="mt-2 text-xs text-ink-500 font-medium">
+            Chạm để mở quẻ
+          </span>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function App() {
@@ -65,7 +82,6 @@ export default function App() {
     }
   }, [posts]);
 
-  // Form states
   const [authorName, setAuthorName] = useState('HĐ An Nhiên');
   const [courseName, setCourseName] = useState('Khóa K05 · MTT Sài Gòn');
   const [cardFeeling, setCardFeeling] = useState('');
@@ -73,15 +89,14 @@ export default function App() {
   const [intentions2027, setIntentions2027] = useState('');
   const [selectedPillar, setSelectedPillar] = useState<PracticePillar>('Thiền tập');
 
-  // Garden states
   const [activeFilter, setActiveFilter] = useState<'Tất cả' | PracticePillar>('Tất cả');
   const [searchQuery, setSearchQuery] = useState('');
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
 
-  // Modal & Toast
   const [modalCard, setModalCard] = useState<BoiTamCard | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -114,7 +129,7 @@ export default function App() {
 
     window.setTimeout(() => {
       setPaperVisible(true);
-    }, 350);
+    }, 340);
 
     showToast(`Bạn vừa gieo được ${chosen.code}. Mời bạn lắng lòng chiêm nghiệm.`);
   };
@@ -130,13 +145,13 @@ export default function App() {
       setCurrentCard(nextCard);
       setIsFlipped(true);
       showToast(`Đã gieo lại ${nextCard.code}.`);
-    }, 450);
+    }, 420);
   };
 
   const handleSubmitReflection = (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentCard) {
-      showToast('Mời huynh đệ gieo một quẻ Bói Tâm trước khi gửi chia sẻ nhé!');
+      showToast('Mời huynh đệ gieo một quẻ Bói Tâm trước khi gửi chia sẻ nhé.');
       return;
     }
 
@@ -165,12 +180,25 @@ export default function App() {
     setActiveFilter('Tất cả');
     setActiveTab('garden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    showToast('Tờ giấy tâm tình của bạn đã được gửi vào Vườn Chia Sẻ Huynh Đệ!');
+    showToast('Tờ giấy tâm tình của bạn đã được gửi vào Vườn Chia Sẻ.');
   };
 
   const switchTab = (tab: 'draw' | 'garden') => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleProfileClick = () => {
+    if (activeTab !== 'draw') {
+      setActiveTab('draw');
+    }
+    if (!currentCard) {
+      drawCard();
+    }
+    window.setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 420);
+    showToast('Bạn có thể chỉnh sửa Pháp danh & Khóa học trên Tờ Giấy Tâm Tình.');
   };
 
   const toggleEmpathy = (postId: string) => {
@@ -246,31 +274,30 @@ export default function App() {
     });
   }, [posts, activeFilter, searchQuery]);
 
-  const userInitial = authorName.replace(/^HĐ\s+/i, '').charAt(0).toUpperCase() || 'A';
-  const shortCourse = courseName.split('·')[0]?.trim() || 'Khóa K05';
-
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Toast Thông báo nhẹ nhàng */}
+    <div className="min-h-screen flex flex-col text-ink-900">
+      {/* Toast thông báo nhẹ nhàng */}
       <div
-        className={`fixed bottom-6 right-6 z-50 transform transition-all duration-500 pointer-events-none max-w-sm ${
-          toastMessage ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0'
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-6 right-6 z-50 transform transition-all duration-300 pointer-events-none max-w-sm ${
+          toastMessage ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'
         }`}
       >
-        <div className="bg-paper-100 text-slate-900 border border-gold-500/50 rounded-2xl px-5 py-3.5 shadow-2xl flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-jade-800 text-gold-300 flex items-center justify-center shrink-0">
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+        <div className="bg-washi-50/95 backdrop-blur-md text-ink-900 border border-celadon-200 rounded-2xl px-5 py-3.5 shadow-watercolor flex items-center gap-3">
+          <div className="w-8 h-8 rounded-full bg-celadon-100 text-celadon-700 flex items-center justify-center shrink-0">
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C9.5 6 8 9.5 8 13c0 2.5 1.8 4.5 4 5 2.2-.5 4-2.5 4-5 0-3.5-1.5-7-4-11zm-6.5 7.5C4 11.5 3.5 14 4.5 16c1 2 3.2 3 5.5 2.5-1.5-1.8-2.5-4.5-4.5-9zm13 0c-2 4.5-3 7.2-4.5 9 2.3.5 4.5-.5 5.5-2.5 1-2 .5-4.5-1-6.5z" />
             </svg>
           </div>
-          <p className="text-sm font-medium leading-snug text-slate-800">{toastMessage}</p>
+          <p className="text-sm font-medium leading-snug text-ink-900">{toastMessage}</p>
         </div>
       </div>
 
-      {/* Modal Phóng to Lá Bài Bói Tâm */}
+      {/* Modal phóng to lá bài Bói Tâm */}
       {modalCard && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-night-950/85 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/35 backdrop-blur-sm p-4"
           onClick={() => setModalCard(null)}
         >
           <div
@@ -281,7 +308,7 @@ export default function App() {
               type="button"
               onClick={() => setModalCard(null)}
               aria-label="Đóng"
-              className="absolute -top-11 right-0 text-slate-300 hover:text-gold-400 flex items-center gap-1.5 text-sm py-1.5 px-3 rounded-full bg-night-800/80 border border-slate-700 cursor-pointer"
+              className="absolute -top-12 right-0 text-ink-900 hover:text-celadon-700 flex items-center gap-1.5 text-sm py-2 px-4 rounded-full bg-washi-50/95 border border-washi-300 shadow-sm cursor-pointer whitespace-nowrap"
             >
               <span>Đóng lại</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -293,136 +320,100 @@ export default function App() {
                 />
               </svg>
             </button>
-            <div className="w-full h-[490px] rounded-3xl overflow-hidden shadow-2xl border-2 border-gold-400/60">
+            <div className="w-full h-[490px] rounded-3xl overflow-hidden shadow-card-float border border-washi-300 bg-washi-50">
               <CardFace card={modalCard} />
             </div>
-            <div className="mt-3 bg-night-900/95 border border-gold-500/30 rounded-2xl p-3.5 text-center">
-              <p className="text-xs text-slate-300 italic">&ldquo;{modalCard.prompt}&rdquo;</p>
+            <div className="mt-3 bg-washi-50/95 border border-washi-300 rounded-2xl p-4 text-center shadow-watercolor">
+              <p className="text-xs sm:text-sm text-ink-700 italic leading-relaxed">
+                &ldquo;{modalCard.prompt}&rdquo;
+              </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* HEADER & ĐIỀU HƯỚNG */}
-      <header className="sticky top-0 z-40 bg-night-900/90 backdrop-blur-md border-b border-gold-500/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-jade-800 to-night-950 border border-gold-500/50 flex items-center justify-center shadow-inner shrink-0 relative">
-                <div className="w-6 h-6 rounded-full border border-gold-400/40 flex items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-gold-400" />
-                </div>
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-gold-400 font-semibold">
-                    Hệ sinh thái Miền Tỉnh Thức
-                  </span>
-                  <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] rounded-full bg-cinnabar-800/70 text-gold-300 border border-gold-500/30">
-                    Tháng 01 · 2027
-                  </span>
-                </div>
-                <h1 className="font-display text-base sm:text-lg font-semibold text-paper-100 tracking-wide">
-                  Gieo Quẻ Bói Tâm &amp; Chia Sẻ Hành Trình
-                </h1>
-              </div>
-            </div>
+      {/* TOP BAR (3 ZONES: Brand — Nav Links — Profile Action) */}
+      <header className="sticky top-0 z-40 bg-washi-50/85 backdrop-blur-md border-b border-washi-300/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              switchTab('draw');
+            }}
+            className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink-900 whitespace-nowrap shrink-0"
+          >
+            Bói Tâm
+          </a>
 
+          <nav className="flex items-center gap-6 sm:gap-8" role="tablist">
             <button
               type="button"
-              onClick={() => {
-                switchTab('draw');
-                showToast('Bạn có thể chỉnh sửa Pháp danh & Khóa học trên Tờ Giấy Tâm Tình.');
-              }}
-              className="md:hidden flex items-center gap-2 bg-night-800/90 border border-slate-700/80 rounded-full px-3 py-1.5 text-xs text-paper-100 cursor-pointer"
+              onClick={() => switchTab('draw')}
+              role="tab"
+              aria-selected={activeTab === 'draw'}
+              className={`py-2 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'draw'
+                  ? 'border-celadon-600 text-celadon-700'
+                  : 'border-transparent text-ink-500 hover:text-ink-900'
+              }`}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="font-medium truncate max-w-[90px]">
-                {authorName.replace('HĐ ', '')}
-              </span>
+              Gieo Quẻ Bói Tâm
             </button>
-          </div>
-
-          <div className="flex items-center justify-between md:justify-end gap-3">
-            <nav
-              className="grid grid-cols-2 sm:flex bg-night-950/90 p-1 rounded-2xl border border-slate-800 w-full md:w-auto"
-              role="tablist"
+            <button
+              type="button"
+              onClick={() => switchTab('garden')}
+              role="tab"
+              aria-selected={activeTab === 'garden'}
+              className={`py-2 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'garden'
+                  ? 'border-celadon-600 text-celadon-700'
+                  : 'border-transparent text-ink-500 hover:text-ink-900'
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => switchTab('draw')}
-                role="tab"
-                aria-selected={activeTab === 'draw'}
-                className={`flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                  activeTab === 'draw'
-                    ? 'bg-gradient-to-r from-jade-800 to-jade-900 text-gold-300 border border-gold-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-paper-100'
-                }`}
-              >
-                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.8"
-                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                  />
-                </svg>
-                <span>Gieo Quẻ Bói Tâm</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => switchTab('garden')}
-                role="tab"
-                aria-selected={activeTab === 'garden'}
-                className={`flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                  activeTab === 'garden'
-                    ? 'bg-gradient-to-r from-jade-800 to-jade-900 text-gold-300 border border-gold-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-paper-100'
-                }`}
-              >
-                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.8"
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  />
-                </svg>
-                <span>Vườn Chia Sẻ</span>
-                <span className="px-1.5 py-0.5 text-[11px] rounded-full bg-gold-500/20 text-gold-300 font-semibold">
-                  {posts.length}
-                </span>
-              </button>
-            </nav>
+              <span>Vườn Chia Sẻ</span>
+              <span className="text-xs text-ink-400 tabular-nums">({posts.length})</span>
+            </button>
+          </nav>
 
-            <div className="hidden md:flex items-center gap-2.5 bg-night-800/80 border border-slate-700/80 rounded-2xl px-3.5 py-1.5">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 text-night-950 font-serif font-bold text-sm flex items-center justify-center">
-                {userInitial}
-              </div>
-              <div className="text-left leading-tight">
-                <p className="text-xs font-semibold text-paper-100">{authorName}</p>
-                <p className="text-[11px] text-gold-400/90">{shortCourse} · Vòng 1</p>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={handleProfileClick}
+            className="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-medium text-ink-700 hover:text-ink-900 bg-celadon-50 hover:bg-celadon-100 border border-celadon-200/80 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {authorName}
+          </button>
         </div>
       </header>
 
       {/* NỘI DUNG CHÍNH */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {activeTab === 'draw' ? (
-          <section className="space-y-8">
-            <div className="text-center max-w-2xl mx-auto space-y-2.5">
-              <p className="text-xs uppercase tracking-[0.22em] text-gold-400/90 font-medium">
-                Từ Độc Hành Tới Đồng Hành · Xuân 2027
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-paper-100 leading-snug">
-                Lắng Lòng Gieo Một Quẻ Tâm
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
-                Mời huynh đệ dừng lại đôi chút, hít vào ba hơi thở thật sâu và nhẹ nhàng. Khi tâm đã lắng yên, hãy chạm vào bộ bài{' '}
-                <span className="text-gold-300 font-medium">Bói Tâm</span> để đón nhận thông điệp đầu năm 2027.
-              </p>
+          <section className="space-y-10">
+            {/* Hero thiền vị màu nước nhẹ nhàng */}
+            <div className="relative rounded-3xl overflow-hidden border border-washi-300/80 bg-washi-50 shadow-watercolor">
+              <img
+                src={HERO_WATERCOLOR_IMG}
+                alt="Tranh màu nước núi non và hoa sen tĩnh tại"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-washi-50/70 via-washi-50/60 to-washi-50/90" />
+              <div className="relative z-10 px-6 py-10 sm:py-14 text-center max-w-2xl mx-auto space-y-3">
+                <p className="text-xs tracking-[0.18em] uppercase text-celadon-700 font-medium">
+                  Miền Tỉnh Thức · Xuân 2027
+                </p>
+                <h1
+                  className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink-900 leading-tight"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Lắng Lòng Gieo Một Quẻ Tâm
+                </h1>
+                <p className="text-sm sm:text-base text-ink-700 leading-relaxed max-w-xl mx-auto">
+                  Mời huynh đệ dừng lại đôi chút, hít vào ba hơi thở thật sâu và nhẹ nhàng. Khi tâm đã lắng yên, hãy chạm vào bộ bài{' '}
+                  <span className="font-medium text-celadon-700">Bói Tâm</span> để đón nhận thông điệp đầu năm 2027.
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -434,9 +425,9 @@ export default function App() {
               >
                 {!currentCard ? (
                   <div className="w-full max-w-xl flex flex-col items-center py-4 sm:py-6">
-                    <div className="relative flex items-center justify-center mb-6">
-                      <div className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-gold-500/20 animate-breathe pointer-events-none" />
-                      <div className="absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gold-500/5 blur-2xl pointer-events-none" />
+                    <div className="relative flex items-center justify-center mb-8">
+                      <div className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-celadon-200/80 animate-breathe pointer-events-none" />
+                      <div className="absolute w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-celadon-100/45 blur-2xl pointer-events-none" />
 
                       <div className="relative h-72 sm:h-80 w-full flex items-center justify-center select-none">
                         {/* Lá 1 */}
@@ -444,19 +435,10 @@ export default function App() {
                           type="button"
                           onClick={drawCard}
                           aria-label="Chọn lá bài số 1"
-                          className="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
-                          style={{ transform: 'translateX(-76px) rotate(-14deg)', zIndex: 1 }}
+                          className="group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-celadon-600"
+                          style={{ transform: 'translateX(-78px) rotate(-14deg)', zIndex: 1 }}
                         >
-                          <div className="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
-                              <span className="font-display italic text-gold-300/90 text-xl tracking-wider">
-                                Bói Tâm
-                              </span>
-                              <div className="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
-                                <div className="w-2 h-2 rounded-full bg-gold-300" />
-                              </div>
-                            </div>
-                          </div>
+                          <CardBackArtwork />
                         </button>
 
                         {/* Lá 2 */}
@@ -464,19 +446,10 @@ export default function App() {
                           type="button"
                           onClick={drawCard}
                           aria-label="Chọn lá bài số 2"
-                          className="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
-                          style={{ transform: 'translateX(-38px) rotate(-7deg)', zIndex: 2 }}
+                          className="group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-celadon-600"
+                          style={{ transform: 'translateX(-39px) rotate(-7deg)', zIndex: 2 }}
                         >
-                          <div className="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
-                              <span className="font-display italic text-gold-300/90 text-xl tracking-wider">
-                                Bói Tâm
-                              </span>
-                              <div className="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
-                                <div className="w-2 h-2 rounded-full bg-gold-300" />
-                              </div>
-                            </div>
-                          </div>
+                          <CardBackArtwork />
                         </button>
 
                         {/* Lá 3 (Chính giữa nổi bật) */}
@@ -484,28 +457,10 @@ export default function App() {
                           type="button"
                           onClick={drawCard}
                           aria-label="Chọn lá bài chính giữa"
-                          className="card-back-fan group absolute w-42 sm:w-48 h-64 sm:h-72 rounded-2xl shadow-card-glow transition-all duration-300 hover:-translate-y-6 hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400 animate-float"
+                          className="group absolute w-42 sm:w-48 h-64 sm:h-72 rounded-2xl transition-all duration-300 hover:-translate-y-6 hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-celadon-600 animate-float"
                           style={{ transform: 'translateX(0px) rotate(0deg)', zIndex: 5 }}
                         >
-                          <div className="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-400/80 p-3 flex flex-col justify-between relative overflow-hidden">
-                            <div className="w-full h-full border border-gold-400/50 rounded-xl flex flex-col items-center justify-center relative px-3">
-                              <span className="font-display italic font-bold text-gold-300 text-2xl sm:text-3xl tracking-wide drop-shadow">
-                                Bói Tâm
-                              </span>
-                              <div className="mt-4 w-11 h-11 rounded-full bg-cinnabar-900/60 border border-gold-400/60 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
-                                <svg
-                                  className="w-6 h-6 text-gold-300"
-                                  viewBox="0 0 24 24"
-                                  fill="currentColor"
-                                >
-                                  <path d="M12 3c-1.8 3.2-3 5.8-3 8.2 0 1.8 1.3 3.3 3 3.8 1.7-.5 3-2 3-3.8 0-2.4-1.2-5-3-8.2zm-5 6.5c-1.1 1.5-1.5 3.4-.8 5 .7 1.5 2.4 2.3 4.1 1.9-1.1-1.3-1.9-3.4-3.3-6.9zm10 0c-1.4 3.5-2.2 5.6-3.3 6.9 1.7.4 3.4-.4 4.1-1.9.7-1.6.3-3.5-.8-5zM6 19.5h12a1 1 0 010 2H6a1 1 0 010-2z" />
-                                </svg>
-                              </div>
-                              <span className="mt-3 text-[11px] text-gold-300/85 group-hover:text-gold-300">
-                                Chạm để mở quẻ
-                              </span>
-                            </div>
-                          </div>
+                          <CardBackArtwork featured />
                         </button>
 
                         {/* Lá 4 */}
@@ -513,19 +468,10 @@ export default function App() {
                           type="button"
                           onClick={drawCard}
                           aria-label="Chọn lá bài số 4"
-                          className="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
-                          style={{ transform: 'translateX(38px) rotate(7deg)', zIndex: 2 }}
+                          className="group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-celadon-600"
+                          style={{ transform: 'translateX(39px) rotate(7deg)', zIndex: 2 }}
                         >
-                          <div className="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
-                              <span className="font-display italic text-gold-300/90 text-xl tracking-wider">
-                                Bói Tâm
-                              </span>
-                              <div className="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
-                                <div className="w-2 h-2 rounded-full bg-gold-300" />
-                              </div>
-                            </div>
-                          </div>
+                          <CardBackArtwork />
                         </button>
 
                         {/* Lá 5 */}
@@ -533,45 +479,23 @@ export default function App() {
                           type="button"
                           onClick={drawCard}
                           aria-label="Chọn lá bài số 5"
-                          className="card-back-fan group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl shadow-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
-                          style={{ transform: 'translateX(76px) rotate(14deg)', zIndex: 1 }}
+                          className="group absolute w-40 sm:w-44 h-60 sm:h-64 rounded-2xl transition-all duration-300 hover:-translate-y-5 hover:z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-celadon-600"
+                          style={{ transform: 'translateX(78px) rotate(14deg)', zIndex: 1 }}
                         >
-                          <div className="w-full h-full rounded-2xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-500/60 p-2.5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="w-full h-full border border-gold-400/35 rounded-xl flex flex-col items-center justify-center relative">
-                              <span className="font-display italic text-gold-300/90 text-xl tracking-wider">
-                                Bói Tâm
-                              </span>
-                              <div className="w-7 h-7 rounded-full border border-gold-400/50 flex items-center justify-center mt-2">
-                                <div className="w-2 h-2 rounded-full bg-gold-300" />
-                              </div>
-                            </div>
-                          </div>
+                          <CardBackArtwork />
                         </button>
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-center gap-3 mt-2">
+                    <div className="flex flex-col items-center gap-3 mt-1">
                       <button
                         type="button"
                         onClick={drawCard}
-                        className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-night-950 font-semibold text-sm sm:text-base shadow-lg shadow-gold-500/25 hover:shadow-gold-400/40 hover:scale-[1.02] active:scale-[0.99] transition-all cursor-pointer"
+                        className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-celadon-600 hover:bg-celadon-700 text-white font-medium text-sm sm:text-base shadow-watercolor hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
                       >
-                        <svg
-                          className="w-5 h-5 text-night-900"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                          />
-                        </svg>
                         <span>Chạm để gieo quẻ Bói Tâm 2027</span>
                       </button>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-ink-500">
                         Hoặc chạm trực tiếp vào một lá bài bất kỳ phía trên
                       </span>
                     </div>
@@ -585,35 +509,31 @@ export default function App() {
                         }`}
                       >
                         {/* Mặt sau */}
-                        <div className="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-cinnabar-700 via-cinnabar-800 to-cinnabar-900 border-2 border-gold-400/80 p-4 shadow-2xl">
-                          <div className="w-full h-full border border-gold-400/50 rounded-2xl flex flex-col items-center justify-center">
-                            <span className="font-display italic font-bold text-gold-300 text-3xl">
-                              Bói Tâm
-                            </span>
-                          </div>
+                        <div className="absolute inset-0 backface-hidden rounded-3xl overflow-hidden">
+                          <CardBackArtwork />
                         </div>
 
                         {/* Mặt trước lá bài Bói Tâm */}
-                        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl overflow-hidden shadow-card-glow border border-gold-500/40 bg-paper-100 flex flex-col">
+                        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl overflow-hidden shadow-card-float border border-washi-300 bg-washi-50 flex flex-col">
                           <CardFace card={currentCard} />
                         </div>
                       </div>
                     </div>
 
-                    <div className="w-full max-w-[360px] mt-4 bg-night-800/75 border border-gold-500/25 rounded-2xl p-4 text-center space-y-3">
+                    <div className="w-full max-w-[360px] mt-5 bg-washi-50/90 border border-washi-300 rounded-2xl p-5 text-center space-y-4 shadow-watercolor">
                       <div>
-                        <span className="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">
+                        <span className="text-xs tracking-widest uppercase text-celadon-700 font-medium">
                           Gợi mở chiêm nghiệm
                         </span>
-                        <p className="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed italic">
+                        <p className="text-sm text-ink-700 mt-1.5 leading-relaxed italic">
                           &ldquo;{currentCard.prompt}&rdquo;
                         </p>
                       </div>
-                      <div className="pt-2 border-t border-slate-700/70 flex items-center justify-center gap-3">
+                      <div className="pt-3 border-t border-washi-200 flex items-center justify-center gap-3">
                         <button
                           type="button"
                           onClick={redrawCard}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-gold-300 bg-night-900/90 hover:bg-night-900 border border-slate-700 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-ink-700 hover:text-ink-900 bg-washi-100 hover:bg-washi-200 border border-washi-300 transition-colors cursor-pointer whitespace-nowrap"
                         >
                           <svg
                             className="w-3.5 h-3.5"
@@ -632,22 +552,9 @@ export default function App() {
                         </button>
                         <a
                           href="#reflection-paper"
-                          className="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-night-950 bg-gold-400 hover:bg-gold-300 transition-colors"
+                          className="lg:hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-white bg-celadon-600 hover:bg-celadon-700 transition-colors whitespace-nowrap"
                         >
                           <span>Viết Tờ Giấy Tâm Tình</span>
-                          <svg
-                            className="w-3.5 h-3.5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                            />
-                          </svg>
                         </a>
                       </div>
                     </div>
@@ -664,53 +571,50 @@ export default function App() {
                 >
                   <div
                     id="reflection-paper"
-                    className="do-paper text-slate-800 rounded-3xl shadow-paper-sheet p-5 sm:p-8 relative overflow-hidden"
+                    className="washi-paper text-ink-900 rounded-3xl border border-washi-300 shadow-watercolor p-6 sm:p-8 relative overflow-hidden"
                   >
-                    <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-cinnabar-700 via-gold-500 to-jade-800" />
+                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-celadon-200 via-lotus-400/70 to-mist-100" />
 
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-5 border-b border-paper-300">
+                    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-5 border-b border-washi-200">
                       <div>
-                        <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cinnabar-700/10 text-cinnabar-800 border border-cinnabar-700/20">
-                            Tờ Giấy Tâm Tình · Xuân 2027
-                          </span>
-                          <span className="text-xs font-serif italic text-gold-700 font-semibold">
-                            {currentCard.code}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">
+                        <p className="text-xs text-ink-500">
+                          Tờ Giấy Tâm Tình <span aria-hidden="true">·</span> Xuân 2027{' '}
+                          <span aria-hidden="true">·</span>{' '}
+                          <span className="text-celadon-700 font-medium">{currentCard.code}</span>
+                        </p>
+                        <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink-900 mt-1">
                           Gói Ghém Năm Cũ &amp; Gieo Mầm 2027
-                        </h3>
+                        </h2>
                       </div>
-                      <div className="text-left sm:text-right text-xs text-slate-500">
-                        <p>Tháng 01 năm 2027</p>
-                        <p className="font-serif italic text-slate-600">Miền Tỉnh Thức</p>
-                      </div>
+                      <p className="text-xs text-ink-500 font-serif italic">
+                        Tháng 01 năm 2027 · Miền Tỉnh Thức
+                      </p>
                     </div>
 
-                    <form onSubmit={handleSubmitReflection} className="mt-6 space-y-5">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-paper-200/60 p-4 rounded-2xl border border-paper-300/80">
+                    <form onSubmit={handleSubmitReflection} className="mt-6 space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label
                             htmlFor="input-name"
-                            className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                            className="block text-xs font-medium text-ink-500 mb-1.5"
                           >
                             Pháp danh / Họ tên huynh đệ
                           </label>
                           <input
+                            ref={nameInputRef}
                             id="input-name"
                             type="text"
                             required
                             value={authorName}
                             onChange={(e) => setAuthorName(e.target.value)}
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-paper-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                            className="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-washi-300 text-ink-900 text-sm font-medium focus:outline-none focus:border-celadon-600 focus:ring-2 focus:ring-celadon-600/15"
                             placeholder="Nhập pháp danh hoặc tên của bạn..."
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="input-course"
-                            className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                            className="block text-xs font-medium text-ink-500 mb-1.5"
                           >
                             Khóa đào luyện / Nhóm
                           </label>
@@ -720,7 +624,7 @@ export default function App() {
                             required
                             value={courseName}
                             onChange={(e) => setCourseName(e.target.value)}
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-paper-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                            className="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-washi-300 text-ink-900 text-sm font-medium focus:outline-none focus:border-celadon-600 focus:ring-2 focus:ring-celadon-600/15"
                             placeholder="Ví dụ: Khóa K04, Tình nguyện viên..."
                           />
                         </div>
@@ -729,14 +633,11 @@ export default function App() {
                       <div>
                         <label
                           htmlFor="input-card-feeling"
-                          className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-1.5"
+                          className="block text-sm font-semibold text-ink-900 mb-1"
                         >
-                          <span className="w-5 h-5 rounded-full bg-cinnabar-700 text-paper-50 text-xs flex items-center justify-center font-serif">
-                            1
-                          </span>
-                          <span>Cảm nhận khi nhận được quẻ Bói Tâm</span>
+                          01. Cảm nhận khi nhận được quẻ Bói Tâm
                         </label>
-                        <p className="text-xs text-slate-500 mb-2 italic">
+                        <p className="text-xs text-ink-500 mb-2 italic">
                           Thông điệp từ bốn câu thơ trên lá bài chạm đến điều gì trong lòng bạn lúc này?
                         </p>
                         <textarea
@@ -745,7 +646,7 @@ export default function App() {
                           required
                           value={cardFeeling}
                           onChange={(e) => setCardFeeling(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-paper-300 text-slate-800 text-sm leading-relaxed focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                          className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-washi-300 text-ink-900 text-sm leading-relaxed focus:outline-none focus:border-celadon-600 focus:ring-2 focus:ring-celadon-600/15"
                           placeholder="Khi đọc câu thơ trên lá bài, mình chợt nhận ra..."
                         />
                       </div>
@@ -753,14 +654,11 @@ export default function App() {
                       <div>
                         <label
                           htmlFor="input-year-review"
-                          className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-1.5"
+                          className="block text-sm font-semibold text-ink-900 mb-1"
                         >
-                          <span className="w-5 h-5 rounded-full bg-gold-600 text-paper-50 text-xs flex items-center justify-center font-serif">
-                            2
-                          </span>
-                          <span>Nhìn lại hành trình cuối năm 2026</span>
+                          02. Nhìn lại hành trình cuối năm 2026
                         </label>
-                        <p className="text-xs text-slate-500 mb-2 italic">
+                        <p className="text-xs text-ink-500 mb-2 italic">
                           Một hạt giống biết ơn, một thử thách đã đi qua hoặc bài học sâu sắc nhất bạn gói ghém từ năm 2026...
                         </p>
                         <textarea
@@ -769,7 +667,7 @@ export default function App() {
                           required
                           value={yearReview}
                           onChange={(e) => setYearReview(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-paper-300 text-slate-800 text-sm leading-relaxed focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                          className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-washi-300 text-ink-900 text-sm leading-relaxed focus:outline-none focus:border-celadon-600 focus:ring-2 focus:ring-celadon-600/15"
                           placeholder="Năm 2026 khép lại với nhiều chuyển biến, điều mình biết ơn nhất là..."
                         />
                       </div>
@@ -777,14 +675,11 @@ export default function App() {
                       <div>
                         <label
                           htmlFor="input-intentions-2027"
-                          className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-1.5"
+                          className="block text-sm font-semibold text-ink-900 mb-1"
                         >
-                          <span className="w-5 h-5 rounded-full bg-jade-800 text-paper-50 text-xs flex items-center justify-center font-serif">
-                            3
-                          </span>
-                          <span>Dự định thực tập cho năm 2027</span>
+                          03. Dự định thực tập cho năm 2027
                         </label>
-                        <p className="text-xs text-slate-500 mb-2 italic">
+                        <p className="text-xs text-ink-500 mb-2 italic">
                           Hạt giống chánh niệm, định hướng công việc hay phụng sự cộng đồng nào bạn muốn nuôi dưỡng trong năm 2027?
                         </p>
                         <textarea
@@ -793,14 +688,14 @@ export default function App() {
                           required
                           value={intentions2027}
                           onChange={(e) => setIntentions2027(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-paper-300 text-slate-800 text-sm leading-relaxed focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-500/20"
+                          className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-washi-300 text-ink-900 text-sm leading-relaxed focus:outline-none focus:border-celadon-600 focus:ring-2 focus:ring-celadon-600/15"
                           placeholder="Trong năm 2027, mình nguyện thực tập... và mong được đồng hành cùng huynh đệ trong..."
                         />
                       </div>
 
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
-                          Trục thực tập chính trong năm 2027 của bạn
+                        <span className="block text-xs font-medium text-ink-500 mb-2.5">
+                          Trục thực tập chính trong năm 2027
                         </span>
                         <div className="flex flex-wrap gap-2">
                           {PILLARS.map((p) => (
@@ -813,26 +708,27 @@ export default function App() {
                                 onChange={() => setSelectedPillar(p.value)}
                                 className="peer sr-only"
                               />
-                              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-paper-300 text-slate-700 peer-checked:bg-jade-800 peer-checked:text-gold-300 peer-checked:border-jade-800 transition-all">
-                                <span>{p.label}</span>
+                              <span className="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-washi-300 text-ink-700 peer-checked:bg-celadon-600 peer-checked:text-white peer-checked:border-celadon-600 transition-all whitespace-nowrap">
+                                {p.label}
                               </span>
                             </label>
                           ))}
                         </div>
                       </div>
 
-                      <div className="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-paper-300">
-                        <p className="text-xs text-slate-500">
+                      <div className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-washi-200">
+                        <p className="text-xs text-ink-500 leading-relaxed">
                           Chia sẻ sẽ được đăng lên{' '}
-                          <strong className="text-slate-700">Vườn Chia Sẻ Huynh Đệ</strong> (không thuật toán xếp hạng, giữ nhịp chậm bình an).
+                          <strong className="text-ink-700 font-medium">Vườn Chia Sẻ Huynh Đệ</strong>{' '}
+                          theo dòng thời gian tĩnh tại.
                         </p>
                         <button
                           type="submit"
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-cinnabar-700 to-cinnabar-800 hover:from-cinnabar-800 hover:to-cinnabar-900 text-paper-50 font-semibold text-sm shadow-lg shadow-cinnabar-900/25 transition-all cursor-pointer shrink-0"
+                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-celadon-600 hover:bg-celadon-700 text-white font-medium text-sm shadow-watercolor transition-all cursor-pointer shrink-0 whitespace-nowrap"
                         >
                           <span>Gửi lên Vườn Chia Sẻ</span>
                           <svg
-                            className="w-4 h-4 text-gold-300"
+                            className="w-4 h-4"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -853,45 +749,52 @@ export default function App() {
             </div>
           </section>
         ) : (
-          <section className="space-y-6">
-            <div className="bg-night-800/70 border border-gold-500/25 rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-              <div className="space-y-1.5 max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-xs text-gold-400 font-medium uppercase tracking-widest">
-                  <span>Không gian lắng nghe sâu · Vòng 1</span>
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-paper-100">
+          <section className="space-y-8">
+            {/* Banner 2 cột cân bằng với tranh màu nước vườn thiền */}
+            <div className="bg-washi-50/90 border border-washi-300 rounded-3xl overflow-hidden shadow-watercolor grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-3">
+                <p className="text-xs tracking-[0.18em] uppercase text-celadon-700 font-medium">
+                  Không gian lắng nghe sâu · Vòng 1
+                </p>
+                <h1
+                  className="font-serif text-3xl sm:text-4xl font-semibold text-ink-900 leading-tight"
+                  style={{ textWrap: 'balance' }}
+                >
                   Vườn Chia Sẻ Hành Trình 2027
-                </h2>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                </h1>
+                <p className="text-sm sm:text-base text-ink-700 leading-relaxed max-w-xl">
                   Nơi các huynh đệ cùng đọc quẻ Bói Tâm đầu năm của nhau, gửi một niệm đồng cảm bình an và để lại đôi lời nâng đỡ chân thành cho chặng đường 2027 phía trước.
                 </p>
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => switchTab('draw')}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-celadon-600 hover:bg-celadon-700 text-white font-medium text-sm transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Gieo quẻ &amp; Viết chia sẻ của bạn</span>
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => switchTab('draw')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-night-950 font-semibold text-sm shadow-md transition-all shrink-0 cursor-pointer"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
-                <span>Gieo quẻ &amp; Viết chia sẻ của bạn</span>
-              </button>
+              <div className="lg:col-span-5 relative min-h-[200px] lg:min-h-full bg-celadon-50">
+                <img
+                  src={GARDEN_WATERCOLOR_IMG}
+                  alt="Khu vườn thiền màu nước với rặng trúc và hồ sen"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover lg:h-full"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-night-900/80 p-3.5 rounded-2xl border border-slate-800">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+            {/* Thanh lọc và tìm kiếm */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-washi-50/85 p-3 rounded-2xl border border-washi-300/80">
+              <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
                 <button
                   type="button"
                   onClick={() => setActiveFilter('Tất cả')}
-                  className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     activeFilter === 'Tất cả'
-                      ? 'font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40'
-                      : 'font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent'
+                      ? 'font-semibold bg-celadon-600 text-white'
+                      : 'font-medium text-ink-700 hover:text-ink-900 hover:bg-washi-200/70'
                   }`}
                 >
                   Tất cả chia sẻ
@@ -901,20 +804,20 @@ export default function App() {
                     key={p.value}
                     type="button"
                     onClick={() => setActiveFilter(p.value)}
-                    className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       activeFilter === p.value
-                        ? 'font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40'
-                        : 'font-medium text-slate-400 hover:text-paper-100 hover:bg-night-800 border border-transparent'
+                        ? 'font-semibold bg-celadon-600 text-white'
+                        : 'font-medium text-ink-700 hover:text-ink-900 hover:bg-washi-200/70'
                     }`}
                   >
-                    {p.shortLabel}
+                    {p.value}
                   </button>
                 ))}
               </div>
 
               <div className="relative w-full md:w-72">
                 <svg
-                  className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -930,19 +833,20 @@ export default function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Tìm theo tên huynh đệ, câu thơ, từ khóa..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-night-950 border border-slate-700/80 text-xs sm:text-sm text-paper-100 placeholder-slate-500 focus:outline-none focus:border-gold-500/60"
+                  placeholder="Tìm theo tên, câu thơ, từ khóa..."
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/90 border border-washi-300 text-xs sm:text-sm text-ink-900 placeholder-ink-400 focus:outline-none focus:border-celadon-600"
                 />
               </div>
             </div>
 
+            {/* Danh sách bài chia sẻ */}
             <div className="space-y-6">
               {filteredPosts.length === 0 ? (
-                <div className="bg-night-800/50 border border-slate-800 rounded-3xl p-10 text-center space-y-3">
-                  <p className="font-display text-lg text-paper-100">
+                <div className="bg-washi-50/85 border border-washi-300 rounded-3xl p-10 text-center space-y-2">
+                  <p className="font-serif text-xl font-semibold text-ink-900">
                     Chưa tìm thấy chia sẻ phù hợp
                   </p>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-ink-500">
                     Thử thay đổi từ khóa tìm kiếm hoặc chọn bộ lọc &ldquo;Tất cả chia sẻ&rdquo; bạn nhé.
                   </p>
                 </div>
@@ -958,102 +862,84 @@ export default function App() {
                   return (
                     <article
                       key={post.id}
-                      className="bg-night-800/75 border border-slate-700/75 hover:border-gold-500/35 rounded-3xl p-5 sm:p-7 transition-all shadow-xl"
+                      className="bg-washi-50/90 border border-washi-300/90 rounded-3xl p-6 sm:p-8 shadow-watercolor"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-700/60">
-                        <div className="flex items-center gap-3.5">
-                          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-jade-800 to-night-950 border border-gold-500/40 flex items-center justify-center font-serif font-bold text-lg text-gold-300 shrink-0">
-                            {avatarLetter}
-                          </div>
-                          <div>
-                            <h3 className="font-semibold text-base sm:text-lg text-paper-100">
-                              {post.author}
-                            </h3>
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
-                              <span>{post.course}</span>
-                              <span>•</span>
-                              <span>{post.timestamp}</span>
-                            </div>
+                      {/* Header bài viết — metadata unboxed với dấu chấm ngăn cách */}
+                      <div className="flex items-center gap-3.5 pb-5 border-b border-washi-200">
+                        <div className="w-11 h-11 rounded-full bg-celadon-100 border border-celadon-200 flex items-center justify-center font-serif font-semibold text-lg text-celadon-700 shrink-0">
+                          {avatarLetter}
+                        </div>
+                        <div className="min-w-0">
+                          <h2 className="font-semibold text-base sm:text-lg text-ink-900 truncate">
+                            {post.author}
+                          </h2>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-500 mt-0.5">
+                            <span>{post.course}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{post.timestamp}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-celadon-700 font-medium">{post.pillar}</span>
                           </div>
                         </div>
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${getPillarBadgeStyle(
-                            post.pillar
-                          )}`}
-                        >
-                          {post.pillar}
-                        </span>
                       </div>
 
-                      <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                      {/* Thân bài: Mini-card màu nước (trái) & Nội dung 3 phần (phải) */}
+                      <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
                         <div className="md:col-span-4 lg:col-span-3">
                           <button
                             type="button"
                             onClick={() => setModalCard(card)}
-                            className={`w-full text-left group rounded-2xl overflow-hidden border border-gold-500/35 bg-gradient-to-b ${card.themeBg} p-3.5 shadow-md hover:shadow-gold-500/20 hover:-translate-y-0.5 transition-all cursor-pointer relative`}
+                            className={`w-full text-left group rounded-2xl overflow-hidden border border-washi-300 bg-gradient-to-b ${card.themeBg} p-4 shadow-sm hover:shadow-watercolor hover:-translate-y-0.5 transition-all cursor-pointer`}
                           >
-                            <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center justify-between mb-3">
                               <span
-                                className={`text-[10px] font-semibold uppercase tracking-wider ${
-                                  card.darkCard ? 'text-gold-300' : 'text-cinnabar-800'
-                                }`}
+                                className="text-[11px] font-medium tracking-wider uppercase"
+                                style={{ color: card.accentColor }}
                               >
-                                Bói Tâm 2027
+                                Bói Tâm
                               </span>
-                              <span
-                                className={`text-[10px] px-1.5 py-0.5 rounded bg-black/10 ${
-                                  card.darkCard ? 'text-paper-100' : 'text-slate-700'
-                                } group-hover:bg-gold-500 group-hover:text-night-950 transition-colors`}
-                              >
+                              <span className="text-[11px] text-ink-500 group-hover:text-celadon-700 transition-colors">
                                 Phóng to
                               </span>
                             </div>
-                            <div
-                              className={`font-serif text-sm sm:text-[15px] font-semibold leading-snug space-y-1 ${
-                                card.darkCard ? 'text-paper-100' : 'text-slate-800'
-                              }`}
-                            >
+                            <div className="font-serif text-base font-semibold leading-snug space-y-1 text-ink-900">
                               {card.lines.map((l) => (
                                 <p key={l}>{l}</p>
                               ))}
                             </div>
-                            <div
-                              className={`mt-2.5 pt-2 border-t ${
-                                card.darkCard
-                                  ? 'border-white/15 text-gold-300/80'
-                                  : 'border-slate-800/10 text-slate-600'
-                              } flex items-center justify-between text-[11px]`}
-                            >
+                            <div className="mt-3 pt-2.5 border-t border-stone-400/20 flex items-center justify-between text-[11px] text-ink-500">
                               <span className="font-serif italic">Miền Tỉnh Thức</span>
-                              <span>{card.code.split('·')[0].trim()}</span>
+                              <span className="tabular-nums">
+                                {card.code.split('·')[0].trim()}
+                              </span>
                             </div>
                           </button>
                         </div>
 
-                        <div className="md:col-span-8 lg:col-span-9 space-y-4">
-                          <div className="bg-night-900/65 rounded-2xl p-4 border border-slate-800/90">
-                            <h4 className="text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1.5 flex items-center gap-1.5">
-                              <span>✦ Cảm nhận khi nhận quẻ Bói Tâm</span>
-                            </h4>
-                            <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                        <div className="md:col-span-8 lg:col-span-9 space-y-5">
+                          <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-celadon-700 mb-1.5">
+                              Cảm nhận khi nhận quẻ Bói Tâm
+                            </h3>
+                            <p className="text-sm sm:text-[15px] text-ink-900 leading-relaxed whitespace-pre-line max-w-prose">
                               {post.cardFeeling}
                             </p>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="bg-night-900/50 rounded-2xl p-4 border border-slate-800/80">
-                              <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1.5">
-                                🍂 Gói ghém cuối năm 2026
-                              </h4>
-                              <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+                          <div className="pt-4 border-t border-washi-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-500 mb-1.5">
+                                Gói ghém cuối năm 2026
+                              </h3>
+                              <p className="text-sm text-ink-700 leading-relaxed whitespace-pre-line">
                                 {post.yearReview}
                               </p>
                             </div>
-                            <div className="bg-jade-900/35 rounded-2xl p-4 border border-jade-800/60">
-                              <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-300/90 mb-1.5">
-                                🌱 Dự định thực tập 2027
-                              </h4>
-                              <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                            <div>
+                              <h3 className="text-xs font-semibold uppercase tracking-wider text-celadon-700 mb-1.5">
+                                Dự định thực tập 2027
+                              </h3>
+                              <p className="text-sm text-ink-700 leading-relaxed whitespace-pre-line">
                                 {post.intentions2027}
                               </p>
                             </div>
@@ -1061,61 +947,54 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
+                      {/* Thanh tương tác */}
+                      <div className="mt-6 pt-4 border-t border-washi-200 flex flex-wrap items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => toggleEmpathy(post.id)}
-                          className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
                             post.empathizedByMe
-                              ? 'bg-gold-500/20 text-gold-300 border border-gold-400/60 shadow-sm'
-                              : 'bg-night-900/80 text-slate-300 hover:text-gold-300 border border-slate-700 hover:border-gold-500/40'
+                              ? 'bg-celadon-600 text-white'
+                              : 'bg-celadon-50 text-celadon-700 hover:bg-celadon-100 border border-celadon-200/80'
                           }`}
                         >
                           <svg
-                            className={`w-4 h-4 ${
-                              post.empathizedByMe ? 'text-gold-400' : 'text-slate-400'
-                            }`}
+                            className="w-4 h-4 shrink-0"
                             viewBox="0 0 24 24"
                             fill="currentColor"
+                            aria-hidden="true"
                           >
                             <path d="M12 2C9.5 6 8 9.5 8 13c0 2.5 1.8 4.5 4 5 2.2-.5 4-2.5 4-5 0-3.5-1.5-7-4-11zm-6.5 7.5C4 11.5 3.5 14 4.5 16c1 2 3.2 3 5.5 2.5-1.5-1.8-2.5-4.5-4.5-9zm13 0c-2 4.5-3 7.2-4.5 9 2.3.5 4.5-.5 5.5-2.5 1-2 .5-4.5-1-6.5z" />
                           </svg>
                           <span>Đồng cảm · Gửi bình an</span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                              post.empathizedByMe
-                                ? 'bg-gold-400 text-night-950'
-                                : 'bg-slate-800 text-slate-300'
-                            }`}
-                          >
-                            {post.empathyCount}
+                          <span className="tabular-nums font-semibold">
+                            ({post.empathyCount})
                           </span>
                         </button>
 
-                        <span className="text-xs text-slate-400">
-                          {post.comments.length} lời chia sẻ nâng đỡ bên dưới
+                        <span className="text-xs text-ink-500 tabular-nums">
+                          {post.comments.length} lời chia sẻ nâng đỡ
                         </span>
                       </div>
 
-                      <div className="mt-4 bg-night-900/60 rounded-2xl p-4 border border-slate-800/80 space-y-3.5">
+                      {/* Khu vực bình luận nhẹ nhàng */}
+                      <div className="mt-5 pt-4 border-t border-washi-200/70 space-y-3.5">
                         {post.comments.length > 0 && (
                           <div className="space-y-3">
                             {post.comments.map((c) => (
-                              <div key={c.id} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                                <div className="w-7 h-7 rounded-full bg-jade-800/90 border border-gold-500/30 text-gold-300 font-serif font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                              <div key={c.id} className="flex items-start gap-3 text-xs sm:text-sm">
+                                <div className="w-7 h-7 rounded-full bg-washi-200 text-ink-700 font-serif font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                                   {c.author.replace(/^HĐ\s+/i, '').charAt(0).toUpperCase()}
                                 </div>
-                                <div className="flex-1 bg-night-800/90 rounded-2xl px-3.5 py-2.5 border border-slate-700/60">
-                                  <div className="flex items-center justify-between gap-2 mb-1">
-                                    <span className="font-semibold text-paper-100 text-xs">
-                                      {c.author}{' '}
-                                      <span className="font-normal text-slate-400">
-                                        · {c.course}
-                                      </span>
-                                    </span>
-                                    <span className="text-[11px] text-slate-500">{c.time}</span>
+                                <div className="flex-1">
+                                  <div className="flex flex-wrap items-center gap-x-2 text-xs mb-0.5">
+                                    <span className="font-semibold text-ink-900">{c.author}</span>
+                                    <span className="text-ink-400">·</span>
+                                    <span className="text-ink-500">{c.course}</span>
+                                    <span className="text-ink-400">·</span>
+                                    <span className="text-ink-400">{c.time}</span>
                                   </div>
-                                  <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                                  <p className="text-ink-700 leading-relaxed text-xs sm:text-sm">
                                     {c.text}
                                   </p>
                                 </div>
@@ -1139,11 +1018,11 @@ export default function App() {
                               }))
                             }
                             placeholder={`Viết đôi lời lắng nghe, đồng hành cùng ${post.author}...`}
-                            className="flex-1 px-4 py-2.5 rounded-xl bg-night-950 border border-slate-700/80 text-xs sm:text-sm text-paper-100 placeholder-slate-500 focus:outline-none focus:border-gold-500/60"
+                            className="flex-1 px-4 py-2.5 rounded-full bg-white/90 border border-washi-300 text-xs sm:text-sm text-ink-900 placeholder-ink-400 focus:outline-none focus:border-celadon-600"
                           />
                           <button
                             type="submit"
-                            className="px-4 py-2.5 rounded-xl bg-jade-800 hover:bg-jade-900 text-gold-300 border border-gold-500/35 text-xs sm:text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+                            className="px-5 py-2.5 rounded-full bg-celadon-50 hover:bg-celadon-100 text-celadon-700 border border-celadon-200 text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer whitespace-nowrap"
                           >
                             Gửi lời chúc
                           </button>
@@ -1158,13 +1037,13 @@ export default function App() {
         )}
       </main>
 
-      {/* FOOTER NHẸ NHÀNG */}
-      <footer className="border-t border-slate-800/80 bg-night-950/80 py-6 mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p className="font-serif italic text-sm text-gold-300/85">
+      {/* Footer tĩnh tại */}
+      <footer className="border-t border-washi-300/80 bg-washi-50/70 py-6 mt-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-500">
+          <p className="font-serif italic text-sm text-ink-700">
             &ldquo;Hiểu mình → Định vị mình → Kết nối đúng người → Phát triển năng lực → Phụng sự xã hội&rdquo;
           </p>
-          <p>Hệ sinh thái Đồng hành Miền Tỉnh Thức · MVP Tháng 1/2027</p>
+          <p>Hệ sinh thái Đồng hành Miền Tỉnh Thức · Xuân 2027</p>
         </div>
       </footer>
     </div>
